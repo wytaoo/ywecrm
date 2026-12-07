@@ -1790,10 +1790,11 @@
               </div>
               <div v-if="activeBottomTab === 'contact'" class="contact-content">
                 <div class="contact-section">
-                  <div class="section-title">客户联系人</div>
+                  <div class="section-title">联系人配置</div>
                   <table class="contact-table">
                     <thead>
                       <tr>
+                        <th>联系人类型</th>
                         <th>联系人firstname</th>
                         <th>联系人midname</th>
                         <th>联系人lastname</th>
@@ -1804,62 +1805,13 @@
                       </tr>
                     </thead>
                     <tbody>
-                      <tr v-for="(item, index) in customerContacts" :key="index">
+                      <tr v-for="(item, index) in mergedContacts" :key="index">
+                        <td>{{ item.contactType }}</td>
                         <td>{{ item.firstName }}</td>
                         <td>{{ item.midName }}</td>
                         <td>{{ item.lastName }}</td>
                         <td>{{ item.phone }}</td>
-                        <td>{{ item.registerPhone }}</td>
-                        <td>{{ item.email }}</td>
-                        <td>{{ item.position }}</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-                <div class="contact-section">
-                  <div class="section-title">紧急联系人</div>
-                  <table class="contact-table">
-                    <thead>
-                      <tr>
-                        <th>联系人firstname</th>
-                        <th>联系人midname</th>
-                        <th>联系人lastname</th>
-                        <th>电话</th>
-                        <th>邮箱</th>
-                        <th>职位</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr v-for="(item, index) in emergencyContacts" :key="index">
-                        <td>{{ item.firstName }}</td>
-                        <td>{{ item.midName }}</td>
-                        <td>{{ item.lastName }}</td>
-                        <td>{{ item.phone }}</td>
-                        <td>{{ item.email }}</td>
-                        <td>{{ item.position }}</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-                <div class="contact-section">
-                  <div class="section-title">合同签约人</div>
-                  <table class="contact-table">
-                    <thead>
-                      <tr>
-                        <th>联系人firstname</th>
-                        <th>联系人midname</th>
-                        <th>联系人lastname</th>
-                        <th>电话</th>
-                        <th>邮箱</th>
-                        <th>职位</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr v-for="(item, index) in contractSigners" :key="index">
-                        <td>{{ item.firstName }}</td>
-                        <td>{{ item.midName }}</td>
-                        <td>{{ item.lastName }}</td>
-                        <td>{{ item.phone }}</td>
+                        <td>{{ item.registerPhone || '-' }}</td>
                         <td>{{ item.email }}</td>
                         <td>{{ item.position }}</td>
                       </tr>
@@ -2452,85 +2404,56 @@
 
             <div class="modify-section">
               <div class="section-title">联系人配置</div>
-              <div class="modify-section-sub">
-                <div class="section-sub-title">客户联系人</div>
-                <table class="contact-table">
-                  <thead>
-                    <tr>
-                      <th>联系人firstname<span class="required">*</span></th>
-                      <th>联系人midname<span class="required">*</span></th>
-                      <th>联系人lastname<span class="required">*</span></th>
-                      <th>联系人电话<span class="required">*</span></th>
-                      <th>官网签约客户号</th>
-                      <th>官网注册手机号</th>
-                      <th>邮箱<span class="required">*</span></th>
-                      <th>职位<span class="required">*</span></th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td><input type="text" class="modify-table-input" v-model="modifyForm.contactFirstName" /></td>
-                      <td><input type="text" class="modify-table-input" v-model="modifyForm.contactMidName" /></td>
-                      <td><input type="text" class="modify-table-input" v-model="modifyForm.contactLastName" /></td>
-                      <td><input type="text" class="modify-table-input" v-model="modifyForm.contactPhone" /></td>
-                      <td><input type="text" class="modify-table-input" v-model="modifyForm.contactContractNo" /></td>
-                      <td><input type="text" class="modify-table-input" v-model="modifyForm.contactRegisterPhone" /></td>
-                      <td><input type="text" class="modify-table-input" v-model="modifyForm.contactEmail" /></td>
-                      <td><input type="text" class="modify-table-input" v-model="modifyForm.contactPosition" /></td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-              <div class="modify-section-sub">
-                <div class="section-sub-title">紧急联系人</div>
-                <table class="contact-table">
-                  <thead>
-                    <tr>
-                      <th>联系人firstname</th>
-                      <th>联系人midname</th>
-                      <th>联系人lastname</th>
-                      <th>电话</th>
-                      <th>邮箱</th>
-                      <th>职位</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td><input type="text" class="modify-table-input" v-model="modifyForm.emergencyFirstName" /></td>
-                      <td><input type="text" class="modify-table-input" v-model="modifyForm.emergencyMidName" /></td>
-                      <td><input type="text" class="modify-table-input" v-model="modifyForm.emergencyLastName" /></td>
-                      <td><input type="text" class="modify-table-input" v-model="modifyForm.emergencyPhone" /></td>
-                      <td><input type="text" class="modify-table-input" v-model="modifyForm.emergencyEmail" /></td>
-                      <td><input type="text" class="modify-table-input" v-model="modifyForm.emergencyPosition" /></td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-              <div class="modify-section-sub">
-                <div class="section-sub-title">合同签约人</div>
-                <table class="contact-table">
-                  <thead>
-                    <tr>
-                      <th>联系人firstname<span class="required">*</span></th>
-                      <th>联系人midname<span class="required">*</span></th>
-                      <th>联系人lastname<span class="required">*</span></th>
-                      <th>电话<span class="required">*</span></th>
-                      <th>邮箱<span class="required">*</span></th>
-                      <th>职位<span class="required">*</span></th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td><input type="text" class="modify-table-input" v-model="modifyForm.contractFirstName" /></td>
-                      <td><input type="text" class="modify-table-input" v-model="modifyForm.contractMidName" /></td>
-                      <td><input type="text" class="modify-table-input" v-model="modifyForm.contractLastName" /></td>
-                      <td><input type="text" class="modify-table-input" v-model="modifyForm.contractPhone" /></td>
-                      <td><input type="text" class="modify-table-input" v-model="modifyForm.contractEmail" /></td>
-                      <td><input type="text" class="modify-table-input" v-model="modifyForm.contractPosition" /></td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
+              <table class="contact-table">
+                <thead>
+                  <tr>
+                    <th>联系人类型</th>
+                    <th>联系人firstname<span class="required">*</span></th>
+                    <th>联系人midname<span class="required">*</span></th>
+                    <th>联系人lastname<span class="required">*</span></th>
+                    <th>联系人电话<span class="required">*</span></th>
+                    <th>官网签约客户号</th>
+                    <th>官网注册手机号</th>
+                    <th>邮箱<span class="required">*</span></th>
+                    <th>职位<span class="required">*</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><select class="modify-table-input" v-model="modifyForm.contactType"><option value="客户联系人">客户联系人</option><option value="紧急联系人">紧急联系人</option><option value="合同签约人">合同签约人</option></select></td>
+                    <td><input type="text" class="modify-table-input" v-model="modifyForm.contactFirstName" /></td>
+                    <td><input type="text" class="modify-table-input" v-model="modifyForm.contactMidName" /></td>
+                    <td><input type="text" class="modify-table-input" v-model="modifyForm.contactLastName" /></td>
+                    <td><input type="text" class="modify-table-input" v-model="modifyForm.contactPhone" /></td>
+                    <td><input type="text" class="modify-table-input" v-model="modifyForm.contactContractNo" /></td>
+                    <td><input type="text" class="modify-table-input" v-model="modifyForm.contactRegisterPhone" /></td>
+                    <td><input type="text" class="modify-table-input" v-model="modifyForm.contactEmail" /></td>
+                    <td><input type="text" class="modify-table-input" v-model="modifyForm.contactPosition" /></td>
+                  </tr>
+                  <tr>
+                    <td><select class="modify-table-input" v-model="modifyForm.emergencyContactType"><option value="客户联系人">客户联系人</option><option value="紧急联系人" selected>紧急联系人</option><option value="合同签约人">合同签约人</option></select></td>
+                    <td><input type="text" class="modify-table-input" v-model="modifyForm.emergencyFirstName" /></td>
+                    <td><input type="text" class="modify-table-input" v-model="modifyForm.emergencyMidName" /></td>
+                    <td><input type="text" class="modify-table-input" v-model="modifyForm.emergencyLastName" /></td>
+                    <td><input type="text" class="modify-table-input" v-model="modifyForm.emergencyPhone" /></td>
+                    <td><input type="text" class="modify-table-input" value="-" disabled /></td>
+                    <td><input type="text" class="modify-table-input" value="-" disabled /></td>
+                    <td><input type="text" class="modify-table-input" v-model="modifyForm.emergencyEmail" /></td>
+                    <td><input type="text" class="modify-table-input" v-model="modifyForm.emergencyPosition" /></td>
+                  </tr>
+                  <tr>
+                    <td><select class="modify-table-input" v-model="modifyForm.contractContactType"><option value="客户联系人">客户联系人</option><option value="紧急联系人">紧急联系人</option><option value="合同签约人" selected>合同签约人</option></select></td>
+                    <td><input type="text" class="modify-table-input" v-model="modifyForm.contractFirstName" /></td>
+                    <td><input type="text" class="modify-table-input" v-model="modifyForm.contractMidName" /></td>
+                    <td><input type="text" class="modify-table-input" v-model="modifyForm.contractLastName" /></td>
+                    <td><input type="text" class="modify-table-input" v-model="modifyForm.contractPhone" /></td>
+                    <td><input type="text" class="modify-table-input" value="-" disabled /></td>
+                    <td><input type="text" class="modify-table-input" value="-" disabled /></td>
+                    <td><input type="text" class="modify-table-input" v-model="modifyForm.contractEmail" /></td>
+                    <td><input type="text" class="modify-table-input" v-model="modifyForm.contractPosition" /></td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
 
             <div class="modify-section">
@@ -2977,83 +2900,52 @@
 
           <div class="modify-section">
             <div class="section-title">联系人配置</div>
-            <div class="modify-section-sub">
-              <div class="section-sub-title">客户联系人</div>
-              <table class="contact-table">
-                <thead>
-                  <tr>
-                    <th>联系人firstname<span class="required">*</span></th>
-                    <th>联系人midname<span class="required">*</span></th>
-                    <th>联系人lastname<span class="required">*</span></th>
-                    <th>联系人电话<span class="required">*</span></th>
-                    <th>官网注册手机号</th>
-                    <th>邮箱<span class="required">*</span></th>
-                    <th>职位<span class="required">*</span></th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><input type="text" class="modify-table-input" v-model="createForm.contactFirstName" placeholder="请输入firstname" /></td>
-                    <td><input type="text" class="modify-table-input" v-model="createForm.contactMidName" placeholder="请输入midname" /></td>
-                    <td><input type="text" class="modify-table-input" v-model="createForm.contactLastName" placeholder="请输入lastname" /></td>
-                    <td><input type="text" class="modify-table-input" v-model="createForm.contactPhone" placeholder="请输入联系人电话" /></td>
-                    <td><input type="text" class="modify-table-input" v-model="createForm.contactRegisterPhone" placeholder="请输入官网注册手机号" /></td>
-                    <td><input type="text" class="modify-table-input" v-model="createForm.contactEmail" placeholder="请输入邮箱" /></td>
-                    <td><input type="text" class="modify-table-input" v-model="createForm.contactPosition" placeholder="请输入职位" /></td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <div class="modify-section-sub">
-              <div class="section-sub-title">紧急联系人</div>
-              <table class="contact-table">
-                <thead>
-                  <tr>
-                    <th>联系人firstname</th>
-                    <th>联系人midname</th>
-                    <th>联系人lastname</th>
-                    <th>电话</th>
-                    <th>邮箱</th>
-                    <th>职位</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><input type="text" class="modify-table-input" v-model="createForm.emergencyFirstName" placeholder="请输入firstname" /></td>
-                    <td><input type="text" class="modify-table-input" v-model="createForm.emergencyMidName" placeholder="请输入midname" /></td>
-                    <td><input type="text" class="modify-table-input" v-model="createForm.emergencyLastName" placeholder="请输入lastname" /></td>
-                    <td><input type="text" class="modify-table-input" v-model="createForm.emergencyPhone" placeholder="请输入电话" /></td>
-                    <td><input type="text" class="modify-table-input" v-model="createForm.emergencyEmail" placeholder="请输入邮箱" /></td>
-                    <td><input type="text" class="modify-table-input" v-model="createForm.emergencyPosition" placeholder="请输入职位" /></td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <div class="modify-section-sub">
-              <div class="section-sub-title">合同签署人</div>
-              <table class="contact-table">
-                <thead>
-                  <tr>
-                    <th>联系人firstname<span class="required">*</span></th>
-                    <th>联系人midname<span class="required">*</span></th>
-                    <th>联系人lastname<span class="required">*</span></th>
-                    <th>电话<span class="required">*</span></th>
-                    <th>邮箱<span class="required">*</span></th>
-                    <th>职位<span class="required">*</span></th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><input type="text" class="modify-table-input" v-model="createForm.signerFirstName" placeholder="请输入firstname" /></td>
-                    <td><input type="text" class="modify-table-input" v-model="createForm.signerMidName" placeholder="请输入midname" /></td>
-                    <td><input type="text" class="modify-table-input" v-model="createForm.signerLastName" placeholder="请输入lastname" /></td>
-                    <td><input type="text" class="modify-table-input" v-model="createForm.signerPhone" placeholder="请输入电话" /></td>
-                    <td><input type="text" class="modify-table-input" v-model="createForm.signerEmail" placeholder="请输入邮箱" /></td>
-                    <td><input type="text" class="modify-table-input" v-model="createForm.signerPosition" placeholder="请输入职位" /></td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+            <table class="contact-table">
+              <thead>
+                <tr>
+                  <th>联系人类型</th>
+                  <th>联系人firstname<span class="required">*</span></th>
+                  <th>联系人midname<span class="required">*</span></th>
+                  <th>联系人lastname<span class="required">*</span></th>
+                  <th>联系人电话<span class="required">*</span></th>
+                  <th>官网注册手机号</th>
+                  <th>邮箱<span class="required">*</span></th>
+                  <th>职位<span class="required">*</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><select class="modify-table-input" v-model="createForm.contactType"><option value="客户联系人">客户联系人</option><option value="紧急联系人">紧急联系人</option><option value="合同签约人">合同签约人</option></select></td>
+                  <td><input type="text" class="modify-table-input" v-model="createForm.contactFirstName" placeholder="请输入firstname" /></td>
+                  <td><input type="text" class="modify-table-input" v-model="createForm.contactMidName" placeholder="请输入midname" /></td>
+                  <td><input type="text" class="modify-table-input" v-model="createForm.contactLastName" placeholder="请输入lastname" /></td>
+                  <td><input type="text" class="modify-table-input" v-model="createForm.contactPhone" placeholder="请输入联系人电话" /></td>
+                  <td><input type="text" class="modify-table-input" v-model="createForm.contactRegisterPhone" placeholder="请输入官网注册手机号" /></td>
+                  <td><input type="text" class="modify-table-input" v-model="createForm.contactEmail" placeholder="请输入邮箱" /></td>
+                  <td><input type="text" class="modify-table-input" v-model="createForm.contactPosition" placeholder="请输入职位" /></td>
+                </tr>
+                <tr>
+                  <td><select class="modify-table-input" v-model="createForm.emergencyContactType"><option value="客户联系人">客户联系人</option><option value="紧急联系人" selected>紧急联系人</option><option value="合同签约人">合同签约人</option></select></td>
+                  <td><input type="text" class="modify-table-input" v-model="createForm.emergencyFirstName" placeholder="请输入firstname" /></td>
+                  <td><input type="text" class="modify-table-input" v-model="createForm.emergencyMidName" placeholder="请输入midname" /></td>
+                  <td><input type="text" class="modify-table-input" v-model="createForm.emergencyLastName" placeholder="请输入lastname" /></td>
+                  <td><input type="text" class="modify-table-input" v-model="createForm.emergencyPhone" placeholder="请输入电话" /></td>
+                  <td><input type="text" class="modify-table-input" value="-" disabled /></td>
+                  <td><input type="text" class="modify-table-input" v-model="createForm.emergencyEmail" placeholder="请输入邮箱" /></td>
+                  <td><input type="text" class="modify-table-input" v-model="createForm.emergencyPosition" placeholder="请输入职位" /></td>
+                </tr>
+                <tr>
+                  <td><select class="modify-table-input" v-model="createForm.signerContactType"><option value="客户联系人">客户联系人</option><option value="紧急联系人">紧急联系人</option><option value="合同签约人" selected>合同签约人</option></select></td>
+                  <td><input type="text" class="modify-table-input" v-model="createForm.signerFirstName" placeholder="请输入firstname" /></td>
+                  <td><input type="text" class="modify-table-input" v-model="createForm.signerMidName" placeholder="请输入midname" /></td>
+                  <td><input type="text" class="modify-table-input" v-model="createForm.signerLastName" placeholder="请输入lastname" /></td>
+                  <td><input type="text" class="modify-table-input" v-model="createForm.signerPhone" placeholder="请输入电话" /></td>
+                  <td><input type="text" class="modify-table-input" value="-" disabled /></td>
+                  <td><input type="text" class="modify-table-input" v-model="createForm.signerEmail" placeholder="请输入邮箱" /></td>
+                  <td><input type="text" class="modify-table-input" v-model="createForm.signerPosition" placeholder="请输入职位" /></td>
+                </tr>
+              </tbody>
+            </table>
           </div>
 
           <div class="modify-section">
@@ -3494,6 +3386,12 @@
           { firstName: 'Ethan', midName: 'David', lastName: 'Miller', phone: '+1 66666', email: 'Ethan@email.com', position: 'CLO' }
         ]
 
+        const mergedContacts = [
+          ...customerContacts.map(item => ({ ...item, contactType: '客户联系人' })),
+          ...emergencyContacts.map(item => ({ ...item, contactType: '紧急联系人' })),
+          ...contractSigners.map(item => ({ ...item, contactType: '合同签约人' }))
+        ]
+
         const companyAddresses = [
           { address: 'Off. 1 Broadway ,14th Floor, Cambridge Innovation Center', state: 'Massachusetts', city: 'Cambridge', zipCode: '01242', country: 'America' }
         ]
@@ -3676,6 +3574,9 @@
           modifyCcEmailInput: '',
           billingMethod: '取二者较大值',
           billVersion: '中文',
+          contactType: '客户联系人',
+          emergencyContactType: '紧急联系人',
+          contractContactType: '合同签约人',
           contactFirstName: 'Michael',
           contactMidName: 'James',
           contactLastName: 'Wilson',
@@ -3930,6 +3831,9 @@
           ywBankName: '',
           ywBankAccount: '',
           billVersion: '中文',
+          contactType: '客户联系人',
+          emergencyContactType: '紧急联系人',
+          signerContactType: '合同签约人',
           contactFirstName: '',
           contactMidName: '',
           contactLastName: '',
@@ -4215,6 +4119,7 @@
           customerContacts,
           emergencyContacts,
           contractSigners,
+          mergedContacts,
           companyAddresses,
           pickupAddresses,
           returnAddresses,
