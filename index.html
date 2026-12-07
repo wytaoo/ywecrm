@@ -398,6 +398,37 @@
       color: #333;
     }
 
+    .field-info-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      margin-left: 5px;
+      border-radius: 50%;
+      background-color: #29A5E8;
+      color: #fff;
+      font-size: 11px;
+      line-height: 1;
+      cursor: help;
+      vertical-align: middle;
+    }
+
+    .field-tooltip {
+      position: fixed;
+      z-index: 9999;
+      max-width: 380px;
+      padding: 10px 12px;
+      border-radius: 4px;
+      background-color: #333;
+      color: #fff;
+      font-size: 12px;
+      line-height: 1.7;
+      white-space: pre-line;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      pointer-events: none;
+    }
+
     .info-input {
       width: 100%;
       padding: 8px 12px;
@@ -428,6 +459,16 @@
 
     .basic-info-content {
       padding: 15px;
+    }
+
+    .attachment-section {
+      margin-top: 15px;
+    }
+
+    .attachment-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
     }
 
     .file-upload {
@@ -1333,6 +1374,14 @@
       color: #dc3545 !important;
     }
 
+    .approval-pending {
+      color: #e67e22 !important;
+    }
+
+    .approval-approved {
+      color: #2e7d32 !important;
+    }
+
     .modify-modal .modal-footer {
       padding: 15px 20px;
       text-align: right;
@@ -1567,7 +1616,15 @@
             <div class="info-content">
               <div class="info-grid">
                 <div class="info-item" v-for="(field, index) in customerInfoFields" :key="index">
-                  <label class="info-label">{{ field.label }}</label>
+                  <label class="info-label">
+                    {{ field.label }}
+                    <span
+                      v-if="field.tooltip"
+                      class="field-info-badge"
+                      @mouseenter="showFieldTooltip(field, $event)"
+                      @mouseleave="hideFieldTooltip"
+                    >?</span>
+                  </label>
                   <input type="text" class="info-input" :value="field.value" readonly />
                 </div>
               </div>
@@ -1590,15 +1647,22 @@
             </div>
             <div class="bottom-content">
               <div v-if="activeBottomTab === 'basic'" class="basic-info-content">
-                <div class="info-grid">
-                  <div v-for="field in basicInfoFields" :key="field.label" class="info-item" :style="{ gridColumn: field.fullWidth ? 'span 5' : '' }">
+              <div class="info-grid">
+                <div v-for="field in basicInfoFields" :key="field.label" class="info-item" :style="{ gridColumn: field.fullWidth ? 'span 5' : '' }">
+                  <label class="info-label">{{ field.label }}</label>
+                  <input v-if="field.type === 'text' && !field.matchThumbnail" type="text" class="info-input" :value="field.value" readonly :style="field.fullWidth ? { width: '100%' } : {}" />
+                  <textarea v-else-if="field.type === 'text' && field.matchThumbnail" class="info-input" readonly :style="{ height: '130px', padding: '12px', boxSizing: 'border-box', resize: 'none' }">{{ field.value }}</textarea>
+                  <select v-else-if="field.type === 'select'" class="info-input" :value="field.value" disabled>
+                    <option v-for="opt in field.options" :key="opt" :value="opt">{{ opt }}</option>
+                  </select>
+                </div>
+              </div>
+              <div class="attachment-section">
+                <div class="section-title">附件管理</div>
+                <div class="attachment-grid">
+                  <div v-for="field in attachmentFields" :key="field.label" class="info-item">
                     <label class="info-label">{{ field.label }}</label>
-                    <input v-if="field.type === 'text' && !field.matchThumbnail" type="text" class="info-input" :value="field.value" readonly :style="field.fullWidth ? { width: '100%' } : {}" />
-                    <textarea v-else-if="field.type === 'text' && field.matchThumbnail" class="info-input" readonly :style="{ height: '130px', padding: '12px', boxSizing: 'border-box', resize: 'none' }">{{ field.value }}</textarea>
-                    <select v-else-if="field.type === 'select'" class="info-input" :value="field.value" disabled>
-                      <option v-for="opt in field.options" :key="opt" :value="opt">{{ opt }}</option>
-                    </select>
-                    <div v-else-if="field.type === 'file'" class="file-upload">
+                    <div class="file-upload">
                       <div v-if="field.fileName" class="file-thumbnail">
                         <div class="thumbnail-icon">📄</div>
                         <span class="file-name">{{ field.fileName }}</span>
@@ -1611,29 +1675,7 @@
                     </div>
                   </div>
                 </div>
-                <div class="address-section">
-                  <div class="section-title">公司注册地址</div>
-                  <table class="address-table">
-                    <thead>
-                      <tr>
-                        <th>详细地址</th>
-                        <th>城市</th>
-                        <th>省/州</th>
-                        <th>公司邮编</th>
-                        <th>国家</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr v-for="(item, index) in companyAddresses" :key="index">
-                        <td>{{ item.address }}</td>
-                        <td>{{ item.city }}</td>
-                        <td>{{ item.state }}</td>
-                        <td>{{ item.zipCode }}</td>
-                        <td>{{ item.country }}</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
+              </div>
               </div>
               <div v-if="activeBottomTab === 'contract'" class="contract-content">
                 <div class="contract-table-wrapper">
@@ -1641,6 +1683,7 @@
                     <thead>
                       <tr>
                         <th>合同类型</th>
+                        <th>合同子类型</th>
                         <th>合同编号</th>
                         <th>合同名称</th>
                         <th>合同附件</th>
@@ -1654,6 +1697,7 @@
                     <tbody>
                       <tr v-for="item in contractData" :key="item.contractNo">
                         <td>{{ item.type }}</td>
+                        <td>{{ item.subType }}</td>
                         <td>{{ item.contractNo }}</td>
                         <td>{{ item.contractName }}</td>
                         <td class="attachment-cell">
@@ -1736,10 +1780,9 @@
                       <td>{{ item.tempEffectiveTime }}</td>
                       <td>{{ item.tempExpireTime }}</td>
                       <td>
-                        <button class="view-btn" @click="openFreezeModal(item.type)">查看</button>
-                        <button v-if="item.type === '不合作冻结'" class="freeze-btn" @click="openConfirmModal('冻结', item.type)">冻结</button>
-                        <button v-if="item.type === '资料不全冻结'" class="freeze-btn" @click="openConfirmModal('冻结', item.type)">冻结</button>
-                        <button v-if="item.type === '资料不全冻结'" class="unfreeze-btn" @click="openConfirmModal('解冻', item.type)">解冻</button>
+                        <button class="view-btn" @click="item.type === '人工冻结' ? openManualFreezeRecordModal() : openFreezeModal(item.type)">查看</button>
+                        <button v-if="item.type === '人工冻结'" class="freeze-btn" @click="openConfirmModal('冻结', item.type)">冻结</button>
+                        <button v-if="item.type === '人工冻结'" class="unfreeze-btn" @click="openConfirmModal('解冻', item.type)">解冻</button>
                       </td>
                     </tr>
                   </tbody>
@@ -1825,6 +1868,29 @@
                 </div>
               </div>
               <div v-if="activeBottomTab === 'address'" class="address-content">
+                <div class="address-section">
+                  <div class="section-title">公司注册地址</div>
+                  <table class="address-table">
+                    <thead>
+                      <tr>
+                        <th>详细地址</th>
+                        <th>城市</th>
+                        <th>省/州</th>
+                        <th>公司邮编</th>
+                        <th>国家</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr v-for="(item, index) in companyAddresses" :key="index">
+                        <td>{{ item.address }}</td>
+                        <td>{{ item.city }}</td>
+                        <td>{{ item.state }}</td>
+                        <td>{{ item.zipCode }}</td>
+                        <td>{{ item.country }}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
                 <div class="address-section">
                   <div class="section-title">揽收地址</div>
                   <table class="address-table">
@@ -1988,14 +2054,58 @@
           </div>
           <div class="confirm-form">
             <div class="form-item">
-              <label class="form-label">{{ confirmAction }}原因</label>
-              <textarea v-model="confirmReason" class="form-textarea" rows="4" placeholder="请输入{{ confirmAction }}原因"></textarea>
+              <label class="form-label">{{ confirmAction }}原因<span class="required">*</span></label>
+              <textarea v-model="confirmReason" class="form-textarea" rows="4" :placeholder="'请输入' + confirmAction + '原因'"></textarea>
+            </div>
+            <div class="form-item">
+              <label class="form-label">附件</label>
+              <div class="upload-btn" @click="triggerManualFreezeUpload">
+                <span v-if="!manualFreezeFileName">点击上传附件</span>
+                <span v-else>{{ manualFreezeFileName }}</span>
+              </div>
+              <input type="file" ref="manualFreezeFileInput" style="display: none;" @change="handleManualFreezeFileSelect" />
             </div>
           </div>
         </div>
         <div class="modal-footer" style="text-align: right;">
           <button class="modal-close-btn" @click="closeConfirmModal">取消</button>
           <button class="modal-submit-btn" @click="submitConfirm">提交审批</button>
+        </div>
+      </div>
+    </div>
+
+    <div v-if="showManualFreezeRecordModal" class="modal-overlay" @click.self="closeManualFreezeRecordModal">
+      <div class="modal">
+        <div class="modal-header">
+          <span class="modal-title">人工冻结-操作记录</span>
+          <button class="modal-close" @click="closeManualFreezeRecordModal">×</button>
+        </div>
+        <div class="modal-content">
+          <table class="freeze-log-table">
+            <thead>
+              <tr>
+                <th>操作类型</th>
+                <th>原因</th>
+                <th>操作时间</th>
+                <th>操作人</th>
+                <th>审批状态</th>
+                <th>附件</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="(log, index) in manualFreezeRecords" :key="index">
+                <td>{{ log.action }}</td>
+                <td>{{ log.reason }}</td>
+                <td>{{ log.operationTime }}</td>
+                <td>{{ log.operator }}</td>
+                <td :class="{ 'approval-pending': log.approvalStatus === '审批中', 'approval-approved': log.approvalStatus === '审批通过' }">{{ log.approvalStatus }}</td>
+                <td>
+                  <span>{{ log.attachment }}</span>
+                  <button v-if="log.attachment && log.attachment !== '-'" class="file-action-btn" style="margin-left: 8px;" @click="downloadManualFreezeAttachment(log.attachment)">下载</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </div>
@@ -2290,10 +2400,23 @@
                 <div class="modify-item">
                   <label class="modify-label">客户属性</label>
                   <select class="modify-input" v-model="modifyForm.customerAttribute">
-                    <option value="普通账户">普通账户</option>
-                    <option value="平台账户">平台账户</option>
-                    <option value="内部账户">内部账户</option>
+                    <option value="燕文账户">燕文账户</option>
+                    <option value="YWE账户">YWE账户</option>
                     <option value="测试账户">测试账户</option>
+                  </select>
+                </div>
+                <div class="modify-item">
+                  <label class="modify-label">客户组</label>
+                  <select class="modify-input" v-model="modifyForm.customerGroup">
+                    <option value="普通客户组">普通客户组</option>
+                    <option value="专线GOFO客户组">专线GOFO客户组</option>
+                    <option value="专线自营客户组">专线自营客户组</option>
+                    <option value="专线SPX客户组">专线SPX客户组</option>
+                    <option value="Shein客户组">Shein客户组</option>
+                    <option value="特殊客户组">特殊客户组</option>
+                    <option value="拆段全客户组">拆段全客户组</option>
+                    <option value="TEMU客户组">TEMU客户组</option>
+                    <option value="TT客户组">TT客户组</option>
                   </select>
                 </div>
                 <div class="modify-item full-width">
@@ -2461,6 +2584,13 @@
                     <option value="客户预报重">客户预报重</option>
                   </select>
                 </div>
+                <div class="modify-item">
+                  <label class="modify-label">账单版本</label>
+                  <select class="modify-input" v-model="modifyForm.billVersion">
+                    <option value="中文">中文</option>
+                    <option value="英文">英文</option>
+                  </select>
+                </div>
               </div>
             </div>
 
@@ -2618,15 +2748,19 @@
                 <input type="text" class="modify-input disabled" v-model="createForm.settlementCycle" disabled value="预付" />
               </div>
               <div class="modify-item">
-                <label class="modify-label">结算币种</label>
-                <input type="text" class="modify-input disabled" v-model="createForm.settlementCurrency" disabled value="USD" />
-              </div>
-              <div class="modify-item">
                 <label class="modify-label">是否验证余额<span class="required">*</span></label>
                 <select class="modify-input" v-model="createForm.verifyBalance">
                   <option value="">请选择</option>
                   <option value="是">是</option>
                   <option value="否">否</option>
+                </select>
+              </div>
+              <div class="modify-item">
+                <label class="modify-label">客户属性</label>
+                <select class="modify-input" v-model="createForm.customerAttribute">
+                  <option value="燕文账户">燕文账户</option>
+                  <option value="YWE账户">YWE账户</option>
+                  <option value="测试账户">测试账户</option>
                 </select>
               </div>
               <div class="modify-item">
@@ -2636,16 +2770,6 @@
               <div class="modify-item">
                 <label class="modify-label">客服<span class="required">*</span></label>
                 <input type="text" class="modify-input" v-model="createForm.customerService" placeholder="请输入客服" />
-              </div>
-              <div class="modify-item">
-                <label class="modify-label">客户属性</label>
-                <select class="modify-input" v-model="createForm.customerAttribute">
-                  <option value="">请选择</option>
-                  <option value="普通账户">普通账户</option>
-                  <option value="平台账户">平台账户</option>
-                  <option value="内部账户">内部账户</option>
-                  <option value="测试账户">测试账户</option>
-                </select>
               </div>
             </div>
           </div>
@@ -2709,6 +2833,18 @@
                 <input type="text" class="modify-input" v-model="createForm.claimLimit" placeholder="请输入理赔上限" />
               </div>
               <div class="modify-item">
+                <label class="modify-label">客户组</label>
+                <select class="modify-input" v-model="createForm.customerGroup">
+                  <option value="普通客户组">普通客户组</option>
+                  <option value="专线GOFO客户组">专线GOFO客户组</option>
+                  <option value="专线自营客户组">专线自营客户组</option>
+                  <option value="专线SPX客户组">专线SPX客户组</option>
+                  <option value="Shein客户组">Shein客户组</option>
+                  <option value="特殊客户组">特殊客户组</option>
+                  <option value="拆段全客户组">拆段全客户组</option>
+                  <option value="TEMU客户组">TEMU客户组</option>
+                  <option value="TT客户组">TT客户组</option>
+                </select>
               </div>
               <div class="modify-item full-width">
                 <label class="modify-label">备注</label>
@@ -2784,12 +2920,23 @@
                 <input type="text" class="modify-input" v-model="createForm.ywBankAccount" placeholder="请输入YWE收款账户" />
               </div>
               <div class="modify-item">
+                <label class="modify-label">结算币种</label>
+                <input type="text" class="modify-input disabled" v-model="createForm.settlementCurrency" disabled value="USD" />
+              </div>
+              <div class="modify-item">
                 <label class="modify-label">计费核算方式</label>
                 <select class="modify-input" v-model="createForm.billingMethod">
                   <option value="">请选择</option>
                   <option value="取二者较大值">取二者较大值</option>
                   <option value="YWE实际称量尺寸重">YWE实际称量尺寸重</option>
                   <option value="客户预报重">客户预报重</option>
+                </select>
+              </div>
+              <div class="modify-item">
+                <label class="modify-label">账单版本</label>
+                <select class="modify-input" v-model="createForm.billVersion">
+                  <option value="中文">中文</option>
+                  <option value="英文">英文</option>
                 </select>
               </div>
             </div>
@@ -3029,6 +3176,13 @@
               </select>
             </div>
             <div class="form-item">
+              <label class="form-label" style="color: #333;">合同子类型</label>
+              <select class="billing-select" v-model="uploadContractForm.contractSubType">
+                <option value="纸质">纸质</option>
+                <option value="电子">电子</option>
+              </select>
+            </div>
+            <div class="form-item">
               <label class="form-label" style="color: #333;">合同编号<span class="required">*</span></label>
               <input type="text" class="form-input" v-model="uploadContractForm.contractNo" placeholder="请输入合同编号" />
             </div>
@@ -3151,6 +3305,12 @@
       </div>
     </div>
 
+    <div
+      v-if="activeTooltip"
+      class="field-tooltip"
+      :style="{ left: activeTooltip.left + 'px', top: activeTooltip.top + 'px' }"
+    >{{ activeTooltip.text }}</div>
+
   <script>
     const { createApp, ref, reactive } = Vue
 
@@ -3159,6 +3319,21 @@
         const activeMenu = ref('customerQuery')
         const expandedMenus = ref(['customerConfig'])
         const activeBottomTab = ref('basic')
+        const activeTooltip = ref(null)
+
+        const showFieldTooltip = (field, event) => {
+          if (!field.tooltip) return
+          const rect = event.currentTarget.getBoundingClientRect()
+          activeTooltip.value = {
+            text: field.tooltip,
+            left: Math.max(8, Math.min(rect.left, window.innerWidth - 390)),
+            top: Math.max(8, Math.min(rect.bottom + 8, window.innerHeight - 150))
+          }
+        }
+
+        const hideFieldTooltip = () => {
+          activeTooltip.value = null
+        }
 
         const searchForm = reactive({
           customerNo: ''
@@ -3186,13 +3361,13 @@
           { label: '客户签约状态', value: '已签约' },
           { label: '结算公司', value: '928_Yanwen Express LLC' },
           { label: '结算周期', value: '预付' },
-          { label: '可用余额', value: '1000.00' },
-          { label: '制单预扣金额', value: '100.00' },
-          { label: '未出账金额', value: '500.00' },
-          { label: '账户余额', value: '1600.00' },
-          { label: '结算币种', value: 'USD' },
-          { label: '客户活动状态', value: '活动' },
+          { label: '可用余额', value: '1000.00', tooltip: '1、【预付客户可用余额】=客户收款+信用额度+临时豁免额度-(制单预扣金额+已出账单金额+未出账单金额)，无可用额度则冻结，每1分钟刷新一次状态\n2、【账期客户】=当前时间是否有“已到期且没有核销的账单”，如果有，则会冻结，每1分钟刷新一次状态；' },
+          { label: '制单预扣金额', value: '100.00', tooltip: '【制单预扣金额】=下单即生成“制单预扣金额”' },
+          { label: '未出账金额', value: '500.00', tooltip: '【制单预扣金额】=下单后录入前，按制单信息生成的“预扣金额”' },
+          { label: '账户余额', value: '1600.00', tooltip: '【账户余额】=已出账金额+客户收款；' },
           { label: '是否验证余额', value: '是' },
+          { label: '客户活动状态', value: '活动' },
+          { label: '客户属性', value: '测试账户' },
           { label: '销售', value: '李红（100000001）' },
           { label: '客服', value: '张三（100000002）' }  
         ]
@@ -3205,15 +3380,19 @@
           { label: '追踪单号类型', value: 'YWE单号', type: 'text' },
           { label: '是否需揽收', value: '是', type: 'text' },
           { label: '揽收类型', value: '清关行揽收', type: 'text' },
+          { label: '是否支持收件人自提', value: '否', type: 'text' },
           { label: '最大暂存天数', value: '20', type: 'text' },
           { label: '理赔上限', value: '100.00', type: 'text' },
-          { label: '客户属性', value: '测试客户', type: 'text' },
-          { label: '备注', value: '燕文客户号,测试客户号，备注1备注2备注3备注4备注5', type: 'text', matchThumbnail: true },
-          { label: '成立证明', value: '', type: 'file', fileName: 'certificate_of_incorporation.pdf' },
-          { label: 'EIN文件', value: '', type: 'file', fileName: 'EIN_W7_form.pdf' },
-          { label: '合同签署人职位证明', value: '', type: 'file', fileName: 'employment_verification.pdf' },
-          { label: '授权承诺函', value: '', type: 'file', fileName: '' },
-          { label: 'LLC operating agreement', value: '', type: 'file', fileName: '' }
+          { label: '客户组', value: '普通客户组', type: 'text' },
+          { label: '备注', value: '燕文客户号,测试客户号，备注1备注2备注3备注4备注5', type: 'text', matchThumbnail: true }
+        ]
+
+        const attachmentFields = [
+          { label: '成立证明', fileName: 'certificate_of_incorporation.pdf' },
+          { label: 'EIN文件', fileName: 'EIN_W7_form.pdf' },
+          { label: '合同签署人职位证明', fileName: 'employment_verification.pdf' },
+          { label: '授权承诺函', fileName: '' },
+          { label: 'LLC operating agreement', fileName: '' }
         ]
 
         const bottomTabs = [
@@ -3229,6 +3408,7 @@
         const contractData = [
           {
             type: '普通合同',
+            subType: '纸质',
             contractNo: 'C000001-20250701',
             contractName: 'C000001-test customer预付合同20250701',
             attachments: [
@@ -3242,6 +3422,7 @@
           },
           {
             type: '普通合同',
+            subType: '纸质',
             contractNo: 'C000001-20240501',
             contractName: 'C000001-test customer预付合同20240501',
             attachments: [
@@ -3255,6 +3436,7 @@
           },
           {
             type: '补充协议',
+            subType: '电子',
             contractNo: 'C000001-20260512',
             contractName: 'C000001-test customer预付合同补充协议20250701',
             attachments: [
@@ -3268,6 +3450,7 @@
           },
           {
             type: '补充协议',
+            subType: '电子',
             contractNo: 'C000001-20241012',
             contractName: 'C000001-test customer预付合同补充协议20241012',
             attachments: [
@@ -3289,7 +3472,9 @@
           { label: '账单抄送邮箱', value: 'test1@email.com;test2@email.com;test3@email.com' },
           { label: 'YWE收款银行名称', value: 'Citibank' },
           { label: 'YWE收款账户', value: '1234567' },
-          { label: '计费核算方式', value: '取二者较大值', type: 'text' }
+          { label: '结算币种', value: 'USD' },
+          { label: '计费核算方式', value: '取二者较大值', type: 'text' },
+          { label: '账单版本', value: '中文', type: 'text' }
         ]
 
         const paymentRecords = [
@@ -3357,14 +3542,49 @@
         const freezeData = [
           { type: '金额冻结', status: '活动', updateTime: '2026/6/22 15:18', creditLimit: '100000', tempCreditLimit: '2000', tempEffectiveTime: '2026/6/1 0:00', tempExpireTime: '2026/6/5 0:00' },
           { type: '长期不发货冻结', status: '活动', updateTime: '2025/1/22 12:21', creditLimit: '', tempCreditLimit: '', tempEffectiveTime: '', tempExpireTime: '' },
-          { type: '不合作冻结', status: '活动', updateTime: '2025/1/22 12:21', creditLimit: '', tempCreditLimit: '', tempEffectiveTime: '', tempExpireTime: '' },
-          { type: '资料不全冻结', status: '活动', updateTime: '2025/1/22 12:21', creditLimit: '', tempCreditLimit: '', tempEffectiveTime: '', tempExpireTime: '' }
+          { type: '人工冻结', status: '活动', updateTime: '', creditLimit: '', tempCreditLimit: '', tempEffectiveTime: '', tempExpireTime: '' }
         ]
 
         const showConfirmModal = ref(false)
         const confirmAction = ref('')
         const confirmType = ref('')
         const confirmReason = ref('')
+        const manualFreezeFileName = ref('')
+        const manualFreezeFileInput = ref(null)
+        const showManualFreezeRecordModal = ref(false)
+        const manualFreezeRecords = ref([
+          { action: '冻结', reason: '客户资料异常，需人工介入冻结', operationTime: '2026/6/18 10:32', operator: 'admin(10300136)', approvalStatus: '审批通过', attachment: 'freeze_notice.pdf' },
+          { action: '解冻', reason: '异常已核实并补充材料，申请解冻', operationTime: '2026/6/25 16:40', operator: 'admin(10300128)', approvalStatus: '审批通过', attachment: 'unfreeze_proof.pdf' },
+          { action: '冻结', reason: '风控复核中，临时人工冻结', operationTime: '2026/7/02 09:15', operator: 'admin(10300136)', approvalStatus: '审批中', attachment: '-' }
+        ])
+
+        const triggerManualFreezeUpload = () => {
+          manualFreezeFileInput.value?.click()
+        }
+
+        const handleManualFreezeFileSelect = (event) => {
+          const file = event.target.files[0]
+          if (file) {
+            manualFreezeFileName.value = file.name
+          }
+        }
+
+        const downloadManualFreezeAttachment = (fileName) => {
+          const link = document.createElement('a')
+          link.href = 'data:text/plain;charset=utf-8,' + encodeURIComponent('附件示例：' + fileName)
+          link.download = fileName
+          document.body.appendChild(link)
+          link.click()
+          document.body.removeChild(link)
+        }
+
+        const openManualFreezeRecordModal = () => {
+          showManualFreezeRecordModal.value = true
+        }
+
+        const closeManualFreezeRecordModal = () => {
+          showManualFreezeRecordModal.value = false
+        }
 
         const showResendContractModal = ref(false)
         const showInvalidateLinkModal = ref(false)
@@ -3372,6 +3592,7 @@
         const contractFileInput = ref(null)
         const uploadContractForm = reactive({
           contractType: '',
+          contractSubType: '纸质',
           contractNo: '',
           contractName: '',
           signDate: '',
@@ -3382,6 +3603,7 @@
         const openUploadContractModal = () => {
           showUploadContractModal.value = true
           uploadContractForm.contractType = ''
+          uploadContractForm.contractSubType = '纸质'
           uploadContractForm.contractNo = ''
           uploadContractForm.contractName = ''
           uploadContractForm.signDate = ''
@@ -3446,13 +3668,15 @@
           verifyBalance: '是',
           recommendSales: '李红',
           customerService: '张三',
-          customerAttribute: '测试客户',
+          customerAttribute: '测试账户',
+          customerGroup: '普通客户组',
           remark: '燕文客户号,测试客户号，备注1备注2备注3备注4备注5',
           billingEmail: 'customer@email.com',
           billingCcEmail: 'test1@email.com;test2@email.com;test3@email.com',
           modifyCcEmails: ['test1@email.com', 'test2@email.com', 'test3@email.com'],
           modifyCcEmailInput: '',
           billingMethod: '取二者较大值',
+          billVersion: '中文',
           contactFirstName: 'Michael',
           contactMidName: 'James',
           contactLastName: 'Wilson',
@@ -3680,7 +3904,8 @@
           settlementCurrency: 'USD',
           recommendSales: '',
           customerService: '',
-          customerAttribute: '',
+          customerAttribute: '测试账户',
+          customerGroup: '普通客户组',
           customerShortName: '',
           customerType: '',
           state: '',
@@ -3705,6 +3930,7 @@
           createCcEmailInput: '',
           ywBankName: '',
           ywBankAccount: '',
+          billVersion: '中文',
           contactFirstName: '',
           contactMidName: '',
           contactLastName: '',
@@ -3905,18 +4131,30 @@
           confirmAction.value = action
           confirmType.value = type
           confirmReason.value = ''
+          manualFreezeFileName.value = ''
           showConfirmModal.value = true
         }
 
         const closeConfirmModal = () => {
           showConfirmModal.value = false
           confirmReason.value = ''
+          manualFreezeFileName.value = ''
         }
 
         const submitConfirm = () => {
           if (!confirmReason.value.trim()) {
             alert('请填写' + confirmAction.value + '原因')
             return
+          }
+          if (confirmType.value === '人工冻结') {
+            manualFreezeRecords.value.unshift({
+              action: confirmAction.value,
+              reason: confirmReason.value.trim(),
+              operationTime: new Date().toLocaleString('zh-CN', { hour12: false }),
+              operator: 'admin(10300136)',
+              approvalStatus: '审批中',
+              attachment: manualFreezeFileName.value || '-'
+            })
           }
           alert(confirmAction.value + '申请已提交审批')
           closeConfirmModal()
@@ -3964,10 +4202,14 @@
           activeMenu,
           expandedMenus,
           activeBottomTab,
+          activeTooltip,
+          showFieldTooltip,
+          hideFieldTooltip,
           searchForm,
           menuItems,
           customerInfoFields,
           basicInfoFields,
+          attachmentFields,
           contractData,
           financeInfoFields,
           paymentRecords,
@@ -3986,6 +4228,15 @@
           showConfirmModal,
           confirmAction,
           confirmReason,
+          manualFreezeFileName,
+          manualFreezeFileInput,
+          triggerManualFreezeUpload,
+          handleManualFreezeFileSelect,
+          showManualFreezeRecordModal,
+          manualFreezeRecords,
+          downloadManualFreezeAttachment,
+          openManualFreezeRecordModal,
+          closeManualFreezeRecordModal,
           customerInfo,
           openConfirmModal,
           closeConfirmModal,
