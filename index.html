@@ -350,6 +350,28 @@
       background-color: #c82333;
     }
 
+    /* 慎重操作按钮：浅红底标记 */
+    .btn-delete {
+      background-color: #fdf0f0;
+      color: #c0392b;
+      border: 1px solid #e6b8b2;
+    }
+
+    .btn-delete:hover {
+      background-color: #f9dcd8;
+    }
+
+    /* 重新检查按钮：深橙色底白字，强调操作 */
+    .btn-recheck {
+      background-color: #e07b00;
+      color: #fff;
+      border: 1px solid #c96d00;
+    }
+
+    .btn-recheck:hover {
+      background-color: #c96d00;
+    }
+
     .btn-sm {
       padding: 4px 12px;
       font-size: 12px;
@@ -1266,6 +1288,12 @@
       background-color: #1a8cd9;
     }
 
+    .view-btn:disabled {
+      background-color: #c8cdd2;
+      color: #fff;
+      cursor: not-allowed;
+    }
+
     .modal-overlay {
       position: fixed;
       top: 0;
@@ -1523,6 +1551,243 @@
       text-decoration: underline;
     }
 
+    /* 退件地址配置页：页面整体不横向滚动，滚动只发生在表格内部 */
+    .rc-page-wrapper {
+      overflow: hidden;
+    }
+
+    .rc-page-wrapper .header-row {
+      flex-shrink: 0;
+    }
+
+    .rc-table-panel {
+      background-color: #fff;
+      border-radius: 4px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      margin-bottom: 15px;
+      padding: 0;
+      flex: 1;
+      min-height: 120px;
+      min-width: 0;
+      overflow: auto;
+      position: relative;
+    }
+
+    /* 退件地址配置表格滚动条加宽，方便拖动 */
+    .rc-table-panel::-webkit-scrollbar {
+      width: 14px;
+      height: 14px;
+    }
+
+    .rc-table-panel::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+
+    .rc-table-panel::-webkit-scrollbar-thumb {
+      background: #a8a8a8;
+      border-radius: 7px;
+      border: 2px solid #f1f1f1;
+    }
+
+    .rc-table-panel::-webkit-scrollbar-thumb:hover {
+      background: #888;
+    }
+
+    .rc-config-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 13px;
+      min-width: 2600px;
+    }
+
+    /* 客服配置清单表格列较少，收窄最小宽度 */
+    .cs-config-table {
+      min-width: 1200px;
+    }
+
+    .ck-config-table {
+      min-width: 1900px;
+    }
+
+    .rc-config-table th,
+    .rc-config-table td {
+      border: 1px solid #ddd;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      color: #333;
+      white-space: nowrap;
+    }
+
+    .rc-config-table th {
+      background-color: #29A5E8;
+      color: #fff;
+      font-weight: 500;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      box-shadow: 0 1px 0 #ddd;
+    }
+
+    /* 操作列固定在右侧，横向拖动表格时不动 */
+    .rc-config-table th.rc-action-cell,
+    .rc-config-table td.rc-action-cell {
+      position: sticky;
+      right: 0;
+      z-index: 3;
+      background-color: #fff;
+      box-shadow: -1px 0 0 #ddd;
+    }
+
+    .rc-config-table th.rc-action-cell {
+      background-color: #29A5E8;
+      color: #fff;
+      z-index: 6;
+    }
+
+    .rc-config-table tbody tr:hover {
+      background-color: #f5f8fc;
+    }
+
+    .rc-config-table tbody tr:hover td.rc-action-cell {
+      background-color: #f5f8fc;
+    }
+
+    .rc-config-table .view-btn {
+      white-space: nowrap;
+    }
+
+    .rc-enabled {
+      color: #28a745;
+    }
+
+    .rc-disabled {
+      color: #dc3545;
+    }
+
+    .rc-toolbar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .rc-toolbar .btn {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .rc-query-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px 16px;
+      padding: 14px 15px 0;
+    }
+
+    .rc-query-grid .search-item {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .rc-query-grid .search-label {
+      white-space: nowrap;
+      line-height: 20px;
+    }
+
+    .rc-query-grid .search-input {
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .rc-query-toolbar-row {
+      grid-column: 1 / -1;
+      padding: 0 0 4px;
+    }
+
+    .rc-pagination {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      padding: 12px 15px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+      background-color: #fff;
+      border-radius: 4px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .rc-page-btn {
+      min-width: 30px;
+      height: 28px;
+      padding: 0 8px;
+      border: 1px solid #ddd;
+      background: #fff;
+      color: #333;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .rc-page-btn:hover:not(:disabled) {
+      border-color: #29A5E8;
+      color: #29A5E8;
+    }
+
+    .rc-page-btn:disabled {
+      color: #bbb;
+      cursor: not-allowed;
+    }
+
+    .rc-page-btn.active {
+      background-color: #29A5E8;
+      border-color: #29A5E8;
+      color: #fff;
+    }
+
+    .rc-page-size {
+      height: 28px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 13px;
+      color: #333;
+      padding: 0 6px;
+      outline: none;
+    }
+
+    .rc-page-total {
+      color: #666;
+      font-size: 13px;
+    }
+
+    .rc-coming-soon {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 300px;
+    }
+
+    .rc-coming-soon-icon {
+      font-size: 46px;
+      color: #29A5E8;
+      opacity: 0.85;
+    }
+
+    .rc-coming-soon-text {
+      font-size: 18px;
+      color: #666;
+      letter-spacing: 1px;
+    }
+
     @media screen and (max-width: 1000px) {
       html, body {
         font-size: 13px;
@@ -1551,7 +1816,6 @@
         <div class="sidebar-header">客户管理系统</div>
         <nav class="menu">
           <div class="menu-group">
-            <div class="menu-group-title">业务管理</div>
             <div
               v-for="item in menuItems"
               :key="item.id"
@@ -1586,7 +1850,7 @@
       </aside>
 
       <main class="main-content">
-        <div class="content-wrapper">
+        <div v-if="activeMenu === 'customerQuery'" class="content-wrapper">
           <div class="header-row">
             <div class="header-row-header">
               <div class="header-tabs">
@@ -1844,46 +2108,16 @@
                   </table>
                 </div>
                 <div class="address-section">
-                  <div class="section-title">揽收地址</div>
-                  <table class="address-table">
-                    <thead>
-                      <tr>
-                        <th>交货仓</th>
-                        <th>是否需揽收</th>
-                        <th>YWE揽收负责人</th>
-                        <th>揽收方式</th>
-                        <th>州</th>
-                        <th>城市</th>
-                        <th>邮编</th>
-                        <th>详细地址</th>
-                        <th>联系人姓名</th>
-                        <th>联系人电话</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr v-for="(item, index) in pickupAddresses" :key="index">
-                        <td>{{ item.warehouse }}</td>
-                        <td>{{ item.needPickup }}</td>
-                        <td>{{ item.pickupManager }}</td>
-                        <td>{{ item.pickupMethod }}</td>
-                        <td>{{ item.state }}</td>
-                        <td>{{ item.city }}</td>
-                        <td>{{ item.zipCode }}</td>
-                        <td>{{ item.pickupAddress }}</td>
-                        <td>{{ item.contactName }}</td>
-                        <td>{{ item.contactPhone }}</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-                <div class="address-section">
                   <div class="section-title">退件地址</div>
                   <table class="address-table">
                     <thead>
                       <tr>
-                        <th>交货仓</th>
-                        <th>退回方式</th>
+                        <th>注入仓</th>
+                        <th>退件仓</th>
+                        <th>退件仓类型</th>
+                        <th>运输方式类型</th>
                         <th>退回渠道</th>
+                        <th>运输方式</th>
                         <th>州</th>
                         <th>城市</th>
                         <th>邮编</th>
@@ -1895,8 +2129,11 @@
                     <tbody>
                       <tr v-for="(item, index) in returnAddresses" :key="index">
                         <td>{{ item.warehouse }}</td>
+                        <td>{{ item.returnWarehouse }}</td>
+                        <td>{{ item.returnWarehouseType }}</td>
                         <td>{{ item.returnMethod }}</td>
                         <td>{{ item.returnChannel }}</td>
+                        <td>{{ item.transportMethod }}</td>
                         <td>{{ item.state }}</td>
                         <td>{{ item.city }}</td>
                         <td>{{ item.zipCode }}</td>
@@ -1943,9 +2180,396 @@
             </div>
           </div>
         </div>
-      </main>
-    </div>
 
+        <div v-else-if="activeMenu === 'returnAddressConfig'" class="content-wrapper rc-page-wrapper">
+          <div class="header-row">
+            <div class="header-row-header">
+              <div class="header-tabs">
+                <div class="tab active">退件地址配置</div>
+              </div>
+            </div>
+            <div class="rc-query-grid">
+              <div class="search-item">
+                <label class="search-label">客户号:</label>
+                <input type="text" class="search-input" v-model="rcSearchForm.customerNo" placeholder="请输入客户号" />
+              </div>
+              <div class="search-item">
+                <label class="search-label">客户名称:</label>
+                <input type="text" class="search-input" v-model="rcSearchForm.customerName" placeholder="请输入客户名称" />
+              </div>
+              <div class="search-item">
+                <label class="search-label">注入仓:</label>
+                <input type="text" class="search-input" v-model="rcSearchForm.warehouse" placeholder="请输入注入仓" />
+              </div>
+              <div class="search-item">
+                <label class="search-label">退件仓:</label>
+                <input type="text" class="search-input" v-model="rcSearchForm.returnWarehouse" placeholder="请输入退件仓" />
+              </div>
+              <div class="search-item">
+                <label class="search-label">退件仓类型:</label>
+                <select class="search-input" v-model="rcSearchForm.returnWarehouseType">
+                  <option value="">全部</option>
+                  <option v-for="opt in returnWarehouseTypeOptions" :key="opt" :value="opt">{{ opt }}</option>
+                </select>
+              </div>
+              <div class="search-item">
+                <label class="search-label">运输方式类型:</label>
+                <select class="search-input" v-model="rcSearchForm.returnMethod">
+                  <option value="">全部</option>
+                  <option v-for="opt in returnMethodOptions" :key="opt" :value="opt">{{ opt }}</option>
+                </select>
+              </div>
+              <div class="search-item">
+                <label class="search-label">退回渠道:</label>
+                <select class="search-input" v-model="rcSearchForm.returnChannel">
+                  <option value="">全部</option>
+                  <option v-for="opt in returnChannelOptions" :key="opt" :value="opt">{{ opt }}</option>
+                </select>
+              </div>
+              <div class="search-item">
+                <label class="search-label">运输方式:</label>
+                <select class="search-input" v-model="rcSearchForm.transportMethod">
+                  <option value="">全部</option>
+                  <option v-for="opt in transportMethodOptions" :key="opt" :value="opt">{{ opt }}</option>
+                </select>
+              </div>
+              <div class="search-item">
+                <label class="search-label">州:</label>
+                <input type="text" class="search-input" v-model="rcSearchForm.state" placeholder="请输入州" />
+              </div>
+              <div class="rc-query-toolbar-row">
+                <div class="rc-toolbar">
+                  <button class="btn btn-primary" @click="rcQuery">查询</button>
+                  <button class="btn btn-secondary" @click="rcResetQuery">重置</button>
+                  <button class="btn btn-secondary" @click="rcOpenAdd">新增</button>
+                  <button class="btn btn-secondary" @click="rcImport">导入</button>
+                  <button class="btn btn-secondary" @click="rcExport">导出</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="rc-table-panel">
+            <table class="rc-config-table">
+              <thead>
+                <tr>
+                  <th>客户号</th>
+                  <th>客户名称</th>
+                  <th>注入仓</th>
+                  <th>退件仓</th>
+                  <th>退件仓类型</th>
+                  <th>运输方式类型</th>
+                  <th>退回渠道</th>
+                  <th>运输方式</th>
+                  <th>州</th>
+                  <th>城市</th>
+                  <th>邮编</th>
+                  <th>详细地址</th>
+                  <th>联系人姓名</th>
+                  <th>联系人电话</th>
+                  <th>是否启用</th>
+                  <th>更新时间</th>
+                  <th>创建时间</th>
+                  <th>操作人</th>
+                  <th class="rc-action-cell">操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="(item, index) in rcPagedData" :key="index">
+                  <td>{{ item.customerNo }}</td>
+                  <td>{{ item.customerName }}</td>
+                  <td>{{ item.warehouse }}</td>
+                  <td>{{ item.returnWarehouse }}</td>
+                  <td>{{ item.returnWarehouseType }}</td>
+                  <td>{{ item.returnMethod }}</td>
+                  <td>{{ item.returnChannel }}</td>
+                  <td>{{ item.transportMethod }}</td>
+                  <td>{{ item.state }}</td>
+                  <td>{{ item.city }}</td>
+                  <td>{{ item.zipCode }}</td>
+                  <td>{{ item.returnAddress }}</td>
+                  <td>{{ item.contactName }}</td>
+                  <td>{{ item.contactPhone }}</td>
+                  <td>
+                    <span :class="item.enabled === '是' ? 'status-active' : 'status-expired'">{{ item.enabled }}</span>
+                  </td>
+                  <td>{{ item.updateTime }}</td>
+                  <td>{{ item.createTime }}</td>
+                  <td>{{ item.operator }}</td>
+                  <td class="rc-action-cell"><button class="view-btn" @click="openRcEditByItem(item)">编辑</button></td>
+                </tr>
+                <tr v-if="rcPagedData.length === 0">
+                  <td colspan="19" style="text-align:center;color:#999;padding:24px;">暂无数据</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="rc-pagination">
+            <span class="rc-page-total">共 {{ rcFilteredData.length }} 条</span>
+            <button class="rc-page-btn" :disabled="rcPage === 1" @click="rcChangePage(rcPage - 1)">上一页</button>
+            <template v-for="p in rcPageNumbers" :key="p">
+              <span v-if="p === '...'" class="rc-page-total">...</span>
+              <button v-else class="rc-page-btn" :class="{ active: p === rcPage }" @click="rcChangePage(p)">{{ p }}</button>
+            </template>
+            <button class="rc-page-btn" :disabled="rcPage === rcTotalPages || rcTotalPages === 0" @click="rcChangePage(rcPage + 1)">下一页</button>
+            <span class="rc-page-total">每页</span>
+            <select class="rc-page-size" v-model.number="rcPageSize" @change="rcChangePageSize">
+              <option :value="10">10</option>
+              <option :value="20">20</option>
+              <option :value="50">50</option>
+              <option :value="100">100</option>
+            </select>
+            <span class="rc-page-total">条</span>
+          </div>
+        </div>
+
+        <div v-else-if="activeMenu === 'csConfig'" class="content-wrapper rc-page-wrapper">
+          <div class="header-row">
+            <div class="header-row-header">
+              <div class="header-tabs">
+                <div class="tab" :class="{ active: activeCsTab === 'list' }" @click="activeCsTab = 'list'">客服配置清单</div>
+                <div class="tab" :class="{ active: activeCsTab === 'check' }" @click="activeCsTab = 'check'">新增客户检查</div>
+              </div>
+            </div>
+            <div class="rc-query-grid" v-show="activeCsTab === 'list'">
+              <div class="search-item">
+                <label class="search-label">配置类型:</label>
+                <select class="search-input" v-model="csSearchForm.configType">
+                  <option value="">全部</option>
+                  <option v-for="opt in csConfigTypeOptions" :key="opt" :value="opt">{{ opt }}</option>
+                </select>
+              </div>
+              <div class="search-item">
+                <label class="search-label">配置系统:</label>
+                <select class="search-input" v-model="csSearchForm.configSystem">
+                  <option value="">全部</option>
+                  <option v-for="opt in csConfigSystemOptions" :key="opt" :value="opt">{{ opt }}</option>
+                </select>
+              </div>
+              <div class="search-item">
+                <label class="search-label">配置菜单:</label>
+                <input type="text" class="search-input" v-model="csSearchForm.configMenu" placeholder="请输入配置菜单" />
+              </div>
+              <div class="search-item">
+                <label class="search-label">是否必填:</label>
+                <select class="search-input" v-model="csSearchForm.required">
+                  <option value="">全部</option>
+                  <option value="是">是</option>
+                  <option value="否">否</option>
+                </select>
+              </div>
+              <div class="search-item">
+                <label class="search-label">配置负责部门:</label>
+                <input type="text" class="search-input" v-model="csSearchForm.dept" placeholder="请输入负责部门" />
+              </div>
+              <div class="search-item">
+                <label class="search-label">配置联系人:</label>
+                <input type="text" class="search-input" v-model="csSearchForm.contact" placeholder="请输入配置联系人" />
+              </div>
+              <div class="rc-query-toolbar-row">
+                <div class="rc-toolbar">
+                  <button class="btn btn-primary" @click="csQuery">查询</button>
+                  <button class="btn btn-secondary" @click="csResetQuery">重置</button>
+                  <button class="btn btn-secondary" @click="csOpenAdd">新增</button>
+                  <button class="btn btn-secondary" @click="csExport">导出</button>
+                  <button class="btn btn-delete" @click="csDeleteSelected">删除</button>
+                </div>
+              </div>
+            </div>
+            <div class="rc-query-grid" v-show="activeCsTab === 'check'">
+              <div class="search-item">
+                <label class="search-label">客户号:</label>
+                <input type="text" class="search-input" v-model="ckSearchForm.customerNo" placeholder="请输入客户号" />
+              </div>
+              <div class="search-item">
+                <label class="search-label">客户名称:</label>
+                <input type="text" class="search-input" v-model="ckSearchForm.customerName" placeholder="请输入客户名称" />
+              </div>
+              <div class="search-item">
+                <label class="search-label">配置系统:</label>
+                <select class="search-input" v-model="ckSearchForm.configSystem">
+                  <option value="">全部</option>
+                  <option v-for="opt in csConfigSystemOptions" :key="opt" :value="opt">{{ opt }}</option>
+                </select>
+              </div>
+              <div class="search-item">
+                <label class="search-label">配置菜单:</label>
+                <input type="text" class="search-input" v-model="ckSearchForm.configMenu" placeholder="请输入配置菜单" />
+              </div>
+              <div class="search-item">
+                <label class="search-label">是否必填:</label>
+                <select class="search-input" v-model="ckSearchForm.required">
+                  <option value="">全部</option>
+                  <option value="是">是</option>
+                  <option value="否">否</option>
+                </select>
+              </div>
+              <div class="search-item">
+                <label class="search-label">检查状态:</label>
+                <select class="search-input" v-model="ckSearchForm.status">
+                  <option value="">全部</option>
+                  <option value="已完成">已完成</option>
+                  <option value="未完成">未完成</option>
+                </select>
+              </div>
+              <div class="search-item">
+                <label class="search-label">配置部门:</label>
+                <input type="text" class="search-input" v-model="ckSearchForm.dept" placeholder="请输入配置部门" />
+              </div>
+              <div class="search-item">
+                <label class="search-label">联系人:</label>
+                <input type="text" class="search-input" v-model="ckSearchForm.contact" placeholder="请输入联系人" />
+              </div>
+              <div class="search-item">
+                <label class="search-label">客服:</label>
+                <input type="text" class="search-input" v-model="ckSearchForm.service" placeholder="请输入客服" />
+              </div>
+              <div class="search-item">
+                <label class="search-label">销售:</label>
+                <input type="text" class="search-input" v-model="ckSearchForm.sales" placeholder="请输入销售" />
+              </div>
+              <div class="rc-query-toolbar-row">
+                <div class="rc-toolbar">
+                  <button class="btn btn-primary" @click="ckQuery">查询</button>
+                  <button class="btn btn-secondary" @click="ckResetQuery">重置</button>
+                  <button class="btn btn-secondary" @click="ckExport">导出</button>
+                  <button class="btn btn-recheck" @click="ckRecheck">重新检查</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="rc-table-panel" v-show="activeCsTab === 'list'">
+            <table class="rc-config-table cs-config-table">
+              <thead>
+                <tr>
+                  <th style="width:42px;text-align:center;"><input type="checkbox" v-model="csAllChecked" @change="csToggleAll" /></th>
+                  <th>配置类型</th>
+                  <th>配置系统</th>
+                  <th>配置菜单</th>
+                  <th>是否必填</th>
+                  <th>配置要求说明</th>
+                  <th>配置负责部门</th>
+                  <th>配置联系人</th>
+                  <th class="rc-action-cell">操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="(item, index) in csPagedData" :key="index">
+                  <td style="text-align:center;"><input type="checkbox" v-model="item.checked" @change="csSyncAllChecked" /></td>
+                  <td>{{ item.configType }}</td>
+                  <td>{{ item.configSystem }}</td>
+                  <td>{{ item.configMenu }}</td>
+                  <td>
+                    <span :class="item.required === '是' ? 'status-active' : 'status-expired'">{{ item.required }}</span>
+                  </td>
+                  <td>{{ item.requirement }}</td>
+                  <td>{{ item.dept }}</td>
+                  <td>{{ item.contact }}</td>
+                  <td class="rc-action-cell">
+                    <button class="view-btn" @click="openCsEditByItem(item)">编辑</button>
+                  </td>
+                </tr>
+                <tr v-if="csPagedData.length === 0">
+                  <td colspan="9" style="text-align:center;color:#999;padding:24px;">暂无数据</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="rc-pagination" v-show="activeCsTab === 'list'">
+            <span class="rc-page-total">共 {{ csFilteredData.length }} 条</span>
+            <button class="rc-page-btn" :disabled="csPage === 1" @click="csChangePage(csPage - 1)">上一页</button>
+            <template v-for="p in csPageNumbers" :key="p">
+              <span v-if="p === '...'" class="rc-page-total">...</span>
+              <button v-else class="rc-page-btn" :class="{ active: p === csPage }" @click="csChangePage(p)">{{ p }}</button>
+            </template>
+            <button class="rc-page-btn" :disabled="csPage === csTotalPages || csTotalPages === 0" @click="csChangePage(csPage + 1)">下一页</button>
+            <span class="rc-page-total">每页</span>
+            <select class="rc-page-size" v-model.number="csPageSize" @change="csChangePageSize">
+              <option :value="10">10</option>
+              <option :value="20">20</option>
+              <option :value="50">50</option>
+              <option :value="100">100</option>
+            </select>
+            <span class="rc-page-total">条</span>
+          </div>
+
+          <div class="rc-table-panel" v-show="activeCsTab === 'check'">
+            <table class="rc-config-table ck-config-table">
+              <thead>
+                <tr>
+                  <th style="width:42px;text-align:center;"><input type="checkbox" v-model="ckAllChecked" @change="ckToggleAll" /></th>
+                  <th>客户号</th>
+                  <th>客户名称</th>
+                  <th>客户结算周期</th>
+                  <th>客服</th>
+                  <th>销售</th>
+                  <th>配置系统</th>
+                  <th>配置菜单</th>
+                  <th>是否必填</th>
+                  <th>配置要求说明</th>
+                  <th>检查状态</th>
+                  <th>配置部门</th>
+                  <th>联系人</th>
+                  <th class="rc-action-cell">操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="(item, index) in ckPagedData" :key="index">
+                  <td style="text-align:center;"><input type="checkbox" v-model="item.checked" @change="ckSyncAllChecked" /></td>
+                  <td>{{ item.customerNo }}</td>
+                  <td>{{ item.customerName }}</td>
+                  <td>{{ item.settlementCycle }}</td>
+                  <td>{{ item.service }}</td>
+                  <td>{{ item.sales }}</td>
+                  <td>{{ item.configSystem }}</td>
+                  <td>{{ item.configMenu }}</td>
+                  <td>
+                    <span :class="item.required === '是' ? 'status-active' : 'status-expired'">{{ item.required }}</span>
+                  </td>
+                  <td>{{ item.requirement }}</td>
+                  <td>
+                    <span :class="item.status === '已完成' ? 'status-active' : 'status-expired'">{{ item.status }}</span>
+                  </td>
+                  <td>{{ item.dept }}</td>
+                  <td>{{ item.contact }}</td>
+                  <td class="rc-action-cell">
+                    <button class="view-btn" @click="ckView(item)">查看</button>
+                    <button class="view-btn" @click="ckComplete(item)" style="margin-left:8px;" :disabled="item.status === '已完成'">完成</button>
+                  </td>
+                </tr>
+                <tr v-if="ckPagedData.length === 0">
+                  <td colspan="14" style="text-align:center;color:#999;padding:24px;">暂无数据</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="rc-pagination" v-show="activeCsTab === 'check'">
+            <span class="rc-page-total">共 {{ ckFilteredData.length }} 条</span>
+            <button class="rc-page-btn" :disabled="ckPage === 1" @click="ckChangePage(ckPage - 1)">上一页</button>
+            <template v-for="p in ckPageNumbers" :key="p">
+              <span v-if="p === '...'" class="rc-page-total">...</span>
+              <button v-else class="rc-page-btn" :class="{ active: p === ckPage }" @click="ckChangePage(p)">{{ p }}</button>
+            </template>
+            <button class="rc-page-btn" :disabled="ckPage === ckTotalPages || ckTotalPages === 0" @click="ckChangePage(ckPage + 1)">下一页</button>
+            <span class="rc-page-total">每页</span>
+            <select class="rc-page-size" v-model.number="ckPageSize" @change="ckChangePageSize">
+              <option :value="10">10</option>
+              <option :value="20">20</option>
+              <option :value="50">50</option>
+              <option :value="100">100</option>
+            </select>
+            <span class="rc-page-total">条</span>
+          </div>
+        </div>
+
+        <div v-else class="content-wrapper">
+          <div class="rc-coming-soon">
+            <div class="rc-coming-soon-icon">🚧</div>
+            <div class="rc-coming-soon-text">开发中，敬请期待...</div>
+          </div>
+        </div>
+      </main>
     <div v-if="showFreezeModal" class="modal-overlay" @click.self="closeFreezeModal">
       <div class="modal">
         <div class="modal-header">
@@ -2160,70 +2784,18 @@
               <div class="section-title">地址管理</div>
               <div class="modify-section-sub">
                 <div class="section-sub-title-row">
-                  <span class="section-sub-title">揽收地址</span>
-                  <button class="add-row-btn" @click="addPickupAddress">新增一行</button>
-                </div>
-                <table class="modify-table">
-                  <thead>
-                    <tr>
-                      <th>交货仓<span class="required">*</span></th>
-                      <th>是否需揽收<span class="required">*</span></th>
-                      <th>YWE揽收负责人</th>
-                      <th>揽收方式<span class="required">*</span></th>
-                      <th>州</th>
-                      <th>城市</th>
-                      <th>邮编</th>
-                      <th>详细地址</th>
-                      <th>联系人姓名</th>
-                      <th>联系人电话</th>
-                      <th>收件人邮箱</th>
-                      <th>操作</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr v-for="(item, index) in pickupAddresses" :key="index">
-                      <td>
-                        <select class="modify-table-select" v-model="item.warehouse">
-                          <option value="">请选择</option>
-                          <option v-for="opt in warehouseOptions" :key="opt" :value="opt">{{ opt }}</option>
-                        </select>
-                      </td>
-                      <td>
-                        <select class="modify-table-select" v-model="item.needPickup">
-                          <option value="">请选择</option>
-                          <option v-for="opt in needPickupOptions" :key="opt" :value="opt">{{ opt }}</option>
-                        </select>
-                      </td>
-                      <td><input type="text" class="modify-table-input" v-model="item.pickupManager" /></td>
-                      <td>
-                        <select class="modify-table-select" v-model="item.pickupMethod">
-                          <option value="">请选择</option>
-                          <option v-for="opt in pickupMethodOptions" :key="opt" :value="opt">{{ opt }}</option>
-                        </select>
-                      </td>
-                      <td><input type="text" class="modify-table-input" v-model="item.state" /></td>
-                      <td><input type="text" class="modify-table-input" v-model="item.city" /></td>
-                      <td><input type="text" class="modify-table-input" v-model="item.zipCode" /></td>
-                      <td><input type="text" class="modify-table-input" v-model="item.pickupAddress" /></td>
-                      <td><input type="text" class="modify-table-input" v-model="item.contactName" /></td>
-                      <td><input type="text" class="modify-table-input" v-model="item.contactPhone" /></td>
-                      <td><input type="text" class="modify-table-input" v-model="item.contactEmail" /></td>
-                      <td><button class="delete-link" @click="removePickupAddress(index)">删除</button></td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-              <div class="modify-section-sub">
-                <div class="section-sub-title-row">
                   <span class="section-sub-title">退件地址</span>
                   <button class="add-row-btn" @click="addReturnAddress">新增一行</button>
                 </div>
                 <table class="modify-table">
                   <thead>
                     <tr>
-                      <th>交货仓<span class="required">*</span></th>
-                      <th>退回方式<span class="required">*</span></th>
+                      <th>注入仓<span class="required">*</span></th>
+                      <th>退件仓</th>
+                      <th>退件仓类型</th>
+                      <th>运输方式类型<span class="required">*</span></th>
                       <th>退回渠道</th>
+                      <th>运输方式</th>
                       <th>州</th>
                       <th>城市</th>
                       <th>邮编</th>
@@ -2243,12 +2815,35 @@
                         </select>
                       </td>
                       <td>
+                        <select class="modify-table-select" v-model="item.returnWarehouse">
+                          <option value="">请选择</option>
+                          <option v-for="opt in warehouseOptions" :key="opt" :value="opt">{{ opt }}</option>
+                        </select>
+                      </td>
+                      <td>
+                        <select class="modify-table-select" v-model="item.returnWarehouseType">
+                          <option value="">请选择</option>
+                          <option v-for="opt in returnWarehouseTypeOptions" :key="opt" :value="opt">{{ opt }}</option>
+                        </select>
+                      </td>
+                      <td>
                         <select class="modify-table-select" v-model="item.returnMethod">
                           <option value="">请选择</option>
                           <option v-for="opt in returnMethodOptions" :key="opt" :value="opt">{{ opt }}</option>
                         </select>
                       </td>
-                      <td><input type="text" class="modify-table-input" v-model="item.returnChannel" /></td>
+                      <td>
+                        <select class="modify-table-select" v-model="item.returnChannel">
+                          <option value="">请选择</option>
+                          <option v-for="opt in returnChannelOptions" :key="opt" :value="opt">{{ opt }}</option>
+                        </select>
+                      </td>
+                      <td>
+                        <select class="modify-table-select" v-model="item.transportMethod">
+                          <option value="">请选择</option>
+                          <option v-for="opt in transportMethodOptions" :key="opt" :value="opt">{{ opt }}</option>
+                        </select>
+                      </td>
                       <td><input type="text" class="modify-table-input" v-model="item.state" /></td>
                       <td><input type="text" class="modify-table-input" v-model="item.city" /></td>
                       <td><input type="text" class="modify-table-input" v-model="item.zipCode" /></td>
@@ -3197,6 +3792,164 @@
       </div>
     </div>
 
+    <div v-if="showRcModal" class="modal-overlay modify-overlay" @click.self="closeRcModal">
+      <div class="modal modify-modal">
+        <div class="modal-header">
+          <span>{{ rcModalTitle }}</span>
+          <button class="modal-close" @click="closeRcModal">×</button>
+        </div>
+        <div class="modal-content" style="padding: 15px;">
+          <div class="modify-grid-5">
+            <div class="modify-item">
+              <label class="modify-label">客户号<span class="required">*</span></label>
+              <select class="modify-input" :class="{ disabled: rcIsEdit }" v-model="rcForm.customerNo" :disabled="rcIsEdit">
+                <option value="">请选择</option>
+                <option v-for="opt in rcCustomerOptions" :key="opt.no" :value="opt.no">{{ opt.no }}（{{ opt.name }}）</option>
+              </select>
+            </div>
+            <div class="modify-item">
+              <label class="modify-label">客户名称</label>
+              <input type="text" class="modify-input disabled" :value="rcCustomerName" disabled />
+            </div>
+            <div class="modify-item">
+              <label class="modify-label">注入仓<span class="required">*</span></label>
+              <select class="modify-input" v-model="rcForm.warehouse">
+                <option value="">请选择</option>
+                <option v-for="opt in warehouseOptions" :key="opt" :value="opt">{{ opt }}</option>
+              </select>
+            </div>
+            <div class="modify-item">
+              <label class="modify-label">退件仓</label>
+              <select class="modify-input" v-model="rcForm.returnWarehouse">
+                <option value="">请选择</option>
+                <option v-for="opt in warehouseOptions" :key="opt" :value="opt">{{ opt }}</option>
+              </select>
+            </div>
+            <div class="modify-item">
+              <label class="modify-label">退件仓类型</label>
+              <select class="modify-input" v-model="rcForm.returnWarehouseType">
+                <option value="">请选择</option>
+                <option v-for="opt in returnWarehouseTypeOptions" :key="opt" :value="opt">{{ opt }}</option>
+              </select>
+            </div>
+            <div class="modify-item">
+              <label class="modify-label">运输方式类型<span class="required">*</span></label>
+              <select class="modify-input" v-model="rcForm.returnMethod">
+                <option value="">请选择</option>
+                <option v-for="opt in returnMethodOptions" :key="opt" :value="opt">{{ opt }}</option>
+              </select>
+            </div>
+            <div class="modify-item">
+              <label class="modify-label">退回渠道</label>
+              <select class="modify-input" v-model="rcForm.returnChannel">
+                <option value="">请选择</option>
+                <option v-for="opt in returnChannelOptions" :key="opt" :value="opt">{{ opt }}</option>
+              </select>
+            </div>
+            <div class="modify-item">
+              <label class="modify-label">运输方式</label>
+              <select class="modify-input" v-model="rcForm.transportMethod">
+                <option value="">请选择</option>
+                <option v-for="opt in transportMethodOptions" :key="opt" :value="opt">{{ opt }}</option>
+              </select>
+            </div>
+            <div class="modify-item">
+              <label class="modify-label">州</label>
+              <input type="text" class="modify-input" v-model="rcForm.state" />
+            </div>
+            <div class="modify-item">
+              <label class="modify-label">城市</label>
+              <input type="text" class="modify-input" v-model="rcForm.city" />
+            </div>
+            <div class="modify-item">
+              <label class="modify-label">邮编</label>
+              <input type="text" class="modify-input" v-model="rcForm.zipCode" />
+            </div>
+            <div class="modify-item">
+              <label class="modify-label">详细地址</label>
+              <input type="text" class="modify-input" v-model="rcForm.returnAddress" />
+            </div>
+            <div class="modify-item">
+              <label class="modify-label">联系人姓名</label>
+              <input type="text" class="modify-input" v-model="rcForm.contactName" />
+            </div>
+            <div class="modify-item">
+              <label class="modify-label">联系人电话</label>
+              <input type="text" class="modify-input" v-model="rcForm.contactPhone" />
+            </div>
+            <div class="modify-item">
+              <label class="modify-label">是否启用</label>
+              <select class="modify-input" v-model="rcForm.enabled">
+                <option value="是">是</option>
+                <option value="否">否</option>
+              </select>
+            </div>
+          </div>
+          <div class="billing-notice" style="margin-top: 15px;">
+            客户号 + 注入仓 为唯一组合，不可重复配置。
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="modal-close-btn" @click="closeRcModal">取消</button>
+          <button class="modal-submit-btn" @click="submitRc">保存</button>
+        </div>
+      </div>
+    </div>
+
+    <div v-if="showCsModal" class="modal-overlay modify-overlay" @click.self="closeCsModal">
+      <div class="modal modify-modal">
+        <div class="modal-header">
+          <span>{{ csModalTitle }}</span>
+          <button class="modal-close" @click="closeCsModal">×</button>
+        </div>
+        <div class="modal-content" style="padding: 15px;">
+          <div class="modify-grid-5">
+            <div class="modify-item">
+              <label class="modify-label">配置类型<span class="required">*</span></label>
+              <select class="modify-input" v-model="csForm.configType">
+                <option value="">请选择</option>
+                <option v-for="opt in csConfigTypeOptions" :key="opt" :value="opt">{{ opt }}</option>
+              </select>
+            </div>
+            <div class="modify-item">
+              <label class="modify-label">配置系统<span class="required">*</span></label>
+              <select class="modify-input" v-model="csForm.configSystem">
+                <option value="">请选择</option>
+                <option v-for="opt in csConfigSystemOptions" :key="opt" :value="opt">{{ opt }}</option>
+              </select>
+            </div>
+            <div class="modify-item">
+              <label class="modify-label">配置菜单<span class="required">*</span></label>
+              <input type="text" class="modify-input" v-model="csForm.configMenu" />
+            </div>
+            <div class="modify-item">
+              <label class="modify-label">是否必填</label>
+              <select class="modify-input" v-model="csForm.required">
+                <option value="是">是</option>
+                <option value="否">否</option>
+              </select>
+            </div>
+            <div class="modify-item">
+              <label class="modify-label">配置要求说明</label>
+              <input type="text" class="modify-input" v-model="csForm.requirement" />
+            </div>
+            <div class="modify-item">
+              <label class="modify-label">配置负责部门</label>
+              <input type="text" class="modify-input" v-model="csForm.dept" />
+            </div>
+            <div class="modify-item">
+              <label class="modify-label">配置联系人</label>
+              <input type="text" class="modify-input" v-model="csForm.contact" />
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="modal-close-btn" @click="closeCsModal">取消</button>
+          <button class="modal-submit-btn" @click="submitCs">保存</button>
+        </div>
+      </div>
+    </div>
+
     <div
       v-if="activeTooltip"
       class="field-tooltip"
@@ -3204,7 +3957,7 @@
     >{{ activeTooltip.text }}</div>
 
   <script>
-    const { createApp, ref, reactive } = Vue
+    const { createApp, ref, reactive, computed } = Vue
 
     createApp({
       setup() {
@@ -3231,17 +3984,576 @@
           customerNo: ''
         })
 
+        const rcCustomerOptions = [
+          { no: 'C000001', name: 'test customer' },
+          { no: 'C000002', name: 'Sunrise Trading LLC' },
+          { no: 'C000003', name: 'Blue Ocean Logistics Inc' },
+          { no: 'C000004', name: 'Golden Gate Supply Co' },
+          { no: 'C000005', name: 'Pacific Star Commerce LLC' },
+          { no: 'C000006', name: 'Evergreen Global Trade Inc' }
+        ]
+
+        const rcSeedRows = [
+          ['C000001', 'LAX01', 'LAX01', '揽收仓', '仓内退件', '发件人', '自送', 'TX', 'San Antonio', '78251', '1818 Rogers Rd #4326', 'Daniel Matthew Clark', '+1 54321', '是'],
+          ['C000001', 'ORD01', 'ORD01', '揽收仓', '揽收退件', '发件人', '揽收司机带回', 'IL', 'Chicago', '60607', '233 S Wacker Dr', 'Ava Elizabeth Garcia', '+1 12345', '是'],
+          ['C000001', 'DFW01', 'LAX01', '指定仓', '仓内退件', 'YWE仓', '转运', 'TX', 'Dallas', '75201', '1401 Elm St', 'Elijah Ryan Walker', '+1 100235', '是'],
+          ['C000001', 'ATL01', 'LAX01', '指定仓', '仓内退件', '客户海外仓', '转运', 'FL', 'Hialeah', '33016', '2314 W 80th St #7', 'Evelyn Sarah Rodriguez', '+1 54321', '否'],
+          ['C000001', 'SFO01', 'SFO01', '揽收仓', '仓内退件', 'YWE仓', '转运', 'CA', 'Los Angeles', '90043', '3140 Hyde Park Blvd', 'Amelia Rose Davis', '+1 66666', '是'],
+          ['C000002', 'LAX01', 'LAX01', '揽收仓', '仓内退件', 'YWE仓', '转运', 'CA', 'Los Angeles', '90012', '350 S Grand Ave', 'James Robert Lee', '+1 20111', '是'],
+          ['C000002', 'ORD01', 'LAX01', '指定仓', '揽收退件', '发件人', '揽收司机带回', 'IL', 'Chicago', '60614', '1600 N Halsted St', 'Mary Ann Smith', '+1 20222', '是'],
+          ['C000002', 'DFW01', 'DFW01', '揽收仓', '仓内退件', '客户海外仓', '转运', 'TX', 'Fort Worth', '76102', '500 Throckmorton St', 'Robert John Brown', '+1 20333', '是'],
+          ['C000002', 'ATL01', 'LAX01', '指定仓', '仓内退件', 'YWE仓', '转运', 'GA', 'Atlanta', '30303', '191 Peachtree St', 'Linda Kay Wilson', '+1 20444', '否'],
+          ['C000002', 'JFK01', 'JFK01', '揽收仓', '仓内退件', '客户海外仓', '转运', 'NY', 'New York', '10001', '350 5th Ave', 'Michael David Chen', '+1 20555', '是'],
+          ['C000003', 'LAX01', 'LAX01', '揽收仓', '揽收退件', '发件人', '揽收司机带回', 'CA', 'Los Angeles', '90017', '777 W 7th St', 'Jessica Lynn Adams', '+1 30111', '是'],
+          ['C000003', 'ORD01', 'LAX01', '指定仓', '仓内退件', 'YWE仓', '转运', 'IL', 'Chicago', '60605', '1100 S Michigan Ave', 'William Scott Taylor', '+1 30222', '是'],
+          ['C000003', 'DFW01', 'DFW01', '揽收仓', '仓内退件', '客户海外仓', '转运', 'TX', 'Dallas', '75202', '400 S Akard St', 'Karen Michelle Hall', '+1 30333', '是'],
+          ['C000003', 'ATL01', 'LAX01', '指定仓', '揽收退件', '发件人', '揽收司机带回', 'FL', 'Miami', '33130', '100 SE 2nd St', 'Thomas Andrew Green', '+1 30444', '是'],
+          ['C000003', 'SFO01', 'SFO01', '揽收仓', '仓内退件', 'YWE仓', '转运', 'CA', 'San Francisco', '94105', '400 California St', 'Nancy Elizabeth Young', '+1 30555', '否'],
+          ['C000003', 'JFK01', 'LAX01', '指定仓', '仓内退件', '客户海外仓', '转运', 'NY', 'New York', '10007', '1 Centre St', 'Christopher James King', '+1 30666', '是'],
+          ['C000004', 'LAX01', 'LAX01', '揽收仓', '仓内退件', '发件人', '自送', 'CA', 'Los Angeles', '90064', '2000 Santa Monica Blvd', 'Sarah Michelle Wright', '+1 40111', '是'],
+          ['C000004', 'ORD01', 'ORD01', '揽收仓', '仓内退件', 'YWE仓', '转运', 'IL', 'Chicago', '60611', '875 N Michigan Ave', 'Daniel Paul Harris', '+1 40222', '是'],
+          ['C000004', 'DFW01', 'LAX01', '指定仓', '揽收退件', '发件人', '揽收司机带回', 'TX', 'Dallas', '75207', '800 N Market St', 'Emily Ruth Martin', '+1 40333', '是'],
+          ['C000004', 'ATL01', 'LAX01', '指定仓', '仓内退件', 'YWE仓', '转运', 'GA', 'Atlanta', '30309', '1071 Piedmont Ave', 'Brian Kevin Clark', '+1 40444', '是'],
+          ['C000004', 'SFO01', 'SFO01', '揽收仓', '仓内退件', '客户海外仓', '转运', 'CA', 'San Francisco', '94103', '1355 Market St', 'Amanda Jane Lewis', '+1 40555', '否'],
+          ['C000005', 'LAX01', 'LAX01', '揽收仓', '仓内退件', 'YWE仓', '转运', 'CA', 'Los Angeles', '90028', '6801 Hollywood Blvd', 'Jason Michael Robinson', '+1 50111', '是'],
+          ['C000005', 'ORD01', 'LAX01', '指定仓', '揽收退件', '发件人', '揽收司机带回', 'IL', 'Chicago', '60654', '444 N Wells St', 'Stephanie Nicole Walker', '+1 50222', '是'],
+          ['C000005', 'DFW01', 'DFW01', '揽收仓', '仓内退件', '客户海外仓', '转运', 'TX', 'Dallas', '75201', '211 S Akard St', 'Ryan Patrick Moore', '+1 50333', '是'],
+          ['C000005', 'ATL01', 'LAX01', '指定仓', '仓内退件', 'YWE仓', '转运', 'FL', 'Orlando', '32801', '200 S Orange Ave', 'Michelle Lynn Allen', '+1 50444', '是'],
+          ['C000005', 'JFK01', 'JFK01', '揽收仓', '仓内退件', '客户海外仓', '转运', 'NY', 'New York', '10036', '1450 Broadway', 'Kevin Andrew Young', '+1 50555', '否'],
+          ['C000006', 'LAX01', 'LAX01', '揽收仓', '揽收退件', '发件人', '揽收司机带回', 'CA', 'Los Angeles', '90045', '6000 W Century Blvd', 'Laura Elizabeth Scott', '+1 60111', '是'],
+          ['C000006', 'ORD01', 'LAX01', '指定仓', '仓内退件', 'YWE仓', '转运', 'IL', 'Chicago', '60606', '200 W Adams St', 'Andrew Thomas Diaz', '+1 60222', '是'],
+          ['C000006', 'DFW01', 'DFW01', '揽收仓', '仓内退件', '客户海外仓', '转运', 'TX', 'Fort Worth', '76102', '777 Main St', 'Angela Marie Smith', '+1 60333', '是'],
+          ['C000006', 'ATL01', 'LAX01', '指定仓', '揽收退件', '发件人', '揽收司机带回', 'GA', 'Atlanta', '30308', '655 Peachtree St NW', 'Peter James Johnson', '+1 60444', '是'],
+          ['C000006', 'SFO01', 'SFO01', '揽收仓', '仓内退件', 'YWE仓', '转运', 'CA', 'San Francisco', '94104', '555 California St', 'Cynthia Ann Brown', '+1 60555', '是'],
+          ['C000006', 'JFK01', 'LAX01', '指定仓', '仓内退件', '客户海外仓', '转运', 'NY', 'New York', '10020', '1250 Avenue of the Americas', 'Joshua David Miller', '+1 60666', '否']
+        ]
+
+        const rcCustomerNameOf = (no) => {
+          const found = rcCustomerOptions.find(c => c.no === no)
+          return found ? found.name : ''
+        }
+
+        // 客户号数值部分（C000006 → 6），用于按新增先后降序排列
+        const customerNoNum = (no) => {
+          const m = String(no || '').match(/\d+/)
+          return m ? Number(m[0]) : 0
+        }
+        const sortByCustomerNoDesc = (arr) =>
+          arr.sort((a, b) => customerNoNum(b.customerNo) - customerNoNum(a.customerNo))
+
+        const rcData = reactive(rcSeedRows.map((row, index) => ({
+          customerNo: row[0],
+          customerName: rcCustomerNameOf(row[0]),
+          warehouse: row[1],
+          returnWarehouse: row[2],
+          returnWarehouseType: row[3],
+          returnMethod: row[4],
+          returnChannel: row[5],
+          transportMethod: row[6],
+          state: row[7],
+          city: row[8],
+          zipCode: row[9],
+          returnAddress: row[10],
+          contactName: row[11],
+          contactPhone: row[12],
+          enabled: row[13],
+          updateTime: `2026/12/${String((index % 28) + 1).padStart(2, '0')} 12:21`,
+          createTime: `2026/11/${String((index % 28) + 1).padStart(2, '0')} 09:30`,
+          operator: 'admin(10300136)'
+        })))
+        sortByCustomerNoDesc(rcData)
+
+        const rcSearchForm = reactive({
+          customerNo: '', customerName: '', warehouse: '', returnWarehouse: '',
+          returnWarehouseType: '', returnMethod: '', returnChannel: '', transportMethod: '', state: ''
+        })
+        const rcFilteredData = ref(rcData.slice())
+        const rcPage = ref(1)
+        const rcPageSize = ref(20)
+        const showRcModal = ref(false)
+        const rcModalTitle = ref('新增退件地址配置')
+        const rcIsEdit = ref(false)
+        const rcEditIndex = ref(-1)
+        const rcForm = reactive({
+          customerNo: '', warehouse: '', returnWarehouse: '', returnWarehouseType: '',
+          returnMethod: '', returnChannel: '', transportMethod: '', state: '', city: '',
+          zipCode: '', returnAddress: '', contactName: '', contactPhone: '', enabled: '是'
+        })
+        const rcCustomerName = computed(() => rcCustomerNameOf(rcForm.customerNo))
+
+        const rcTotalPages = computed(() => Math.max(1, Math.ceil(rcFilteredData.value.length / rcPageSize.value)))
+        const rcPagedData = computed(() => {
+          const start = (rcPage.value - 1) * rcPageSize.value
+          return rcFilteredData.value.slice(start, start + rcPageSize.value)
+        })
+        const rcPageNumbers = computed(() => {
+          const total = rcTotalPages.value
+          const current = rcPage.value
+          if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1)
+          const pages = [1]
+          if (current > 4) pages.push('...')
+          const start = Math.max(2, current - 1)
+          const end = Math.min(total - 1, current + 1)
+          for (let i = start; i <= end; i++) pages.push(i)
+          if (current < total - 3) pages.push('...')
+          pages.push(total)
+          return pages
+        })
+        const rcChangePage = (page) => {
+          if (page < 1 || page > rcTotalPages.value) return
+          rcPage.value = page
+        }
+        const rcChangePageSize = () => {
+          rcPage.value = 1
+        }
+
+        const rcQuery = () => {
+          const norm = (v) => String(v || '').trim().toLowerCase()
+          const no = norm(rcSearchForm.customerNo)
+          const name = norm(rcSearchForm.customerName)
+          const wh = norm(rcSearchForm.warehouse)
+          const rw = norm(rcSearchForm.returnWarehouse)
+          const rwt = rcSearchForm.returnWarehouseType
+          const rm = rcSearchForm.returnMethod
+          const rch = rcSearchForm.returnChannel
+          const tm = rcSearchForm.transportMethod
+          const st = norm(rcSearchForm.state)
+          rcFilteredData.value = rcData.filter(item =>
+            (!no || norm(item.customerNo).includes(no)) &&
+            (!name || norm(item.customerName).includes(name)) &&
+            (!wh || norm(item.warehouse).includes(wh)) &&
+            (!rw || norm(item.returnWarehouse).includes(rw)) &&
+            (!rwt || item.returnWarehouseType === rwt) &&
+            (!rm || item.returnMethod === rm) &&
+            (!rch || item.returnChannel === rch) &&
+            (!tm || item.transportMethod === tm) &&
+            (!st || norm(item.state).includes(st))
+          )
+          sortByCustomerNoDesc(rcFilteredData.value)
+          rcPage.value = 1
+        }
+
+        const rcResetQuery = () => {
+          Object.keys(rcSearchForm).forEach(key => { rcSearchForm[key] = '' })
+          rcQuery()
+        }
+
+        const rcResetForm = () => {
+          rcForm.customerNo = ''
+          rcForm.warehouse = ''
+          rcForm.returnWarehouse = ''
+          rcForm.returnWarehouseType = ''
+          rcForm.returnMethod = ''
+          rcForm.returnChannel = ''
+          rcForm.transportMethod = ''
+          rcForm.state = ''
+          rcForm.city = ''
+          rcForm.zipCode = ''
+          rcForm.returnAddress = ''
+          rcForm.contactName = ''
+          rcForm.contactPhone = ''
+          rcForm.enabled = '是'
+        }
+
+        const rcOpenAdd = () => {
+          rcIsEdit.value = false
+          rcEditIndex.value = -1
+          rcModalTitle.value = '新增退件地址配置'
+          rcResetForm()
+          showRcModal.value = true
+        }
+
+        const openRcEditByItem = (target) => {
+          if (!target) return
+          const realIndex = rcData.findIndex(item => item === target)
+          rcIsEdit.value = true
+          rcEditIndex.value = realIndex
+          rcModalTitle.value = '编辑退件地址配置'
+          Object.keys(rcForm).forEach(key => { rcForm[key] = target[key] })
+          showRcModal.value = true
+        }
+
+        const closeRcModal = () => {
+          showRcModal.value = false
+        }
+
+        const submitRc = () => {
+          if (!rcForm.customerNo || !rcForm.warehouse) {
+            alert('客户号和注入仓为必填项')
+            return
+          }
+          if (!rcForm.returnMethod) {
+            alert('运输方式类型为必填项')
+            return
+          }
+          const duplicate = rcData.some((item, index) =>
+            index !== rcEditIndex.value && item.customerNo === rcForm.customerNo && item.warehouse === rcForm.warehouse
+          )
+          if (duplicate) {
+            alert('该客户号 + 注入仓已存在，客户与注入仓为唯一组合')
+            return
+          }
+          const now = '2026/12/10 10:10'
+          const payload = {
+            customerNo: rcForm.customerNo,
+            customerName: rcCustomerNameOf(rcForm.customerNo),
+            warehouse: rcForm.warehouse,
+            returnWarehouse: rcForm.returnWarehouse,
+            returnWarehouseType: rcForm.returnWarehouseType,
+            returnMethod: rcForm.returnMethod,
+            returnChannel: rcForm.returnChannel,
+            transportMethod: rcForm.transportMethod,
+            state: rcForm.state,
+            city: rcForm.city,
+            zipCode: rcForm.zipCode,
+            returnAddress: rcForm.returnAddress,
+            contactName: rcForm.contactName,
+            contactPhone: rcForm.contactPhone,
+            enabled: rcForm.enabled,
+            updateTime: now,
+            createTime: rcIsEdit.value ? rcData[rcEditIndex.value].createTime : now,
+            operator: 'admin(10300136)'
+          }
+          if (rcIsEdit.value) {
+            rcData[rcEditIndex.value] = payload
+          } else {
+            rcData.push(payload)
+          }
+          showRcModal.value = false
+          rcQuery()
+        }
+
+        const rcImport = () => {
+          alert('导入功能：请选择符合模板的 Excel 文件（客户号 + 注入仓 唯一）')
+        }
+
+        const rcExport = () => {
+          const headers = ['客户号', '客户名称', '注入仓', '退件仓', '退件仓类型', '运输方式类型', '退回渠道', '运输方式', '州', '城市', '邮编', '详细地址', '联系人姓名', '联系人电话', '是否启用', '更新时间', '创建时间', '操作人']
+          const keys = ['customerNo', 'customerName', 'warehouse', 'returnWarehouse', 'returnWarehouseType', 'returnMethod', 'returnChannel', 'transportMethod', 'state', 'city', 'zipCode', 'returnAddress', 'contactName', 'contactPhone', 'enabled', 'updateTime', 'createTime', 'operator']
+          const lines = [headers.join(',')].concat(rcFilteredData.value.map(item => keys.map(k => `"${String(item[k] || '').replace(/"/g, '""')}"`).join(',')))
+          const blob = new Blob(['\ufeff' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' })
+          const url = URL.createObjectURL(blob)
+          const link = document.createElement('a')
+          link.href = url
+          link.download = '退件地址配置.csv'
+          link.click()
+          URL.revokeObjectURL(url)
+        }
+
+        // ===== 客服配置管理 =====
+        const csConfigTypeOptions = ['新增客户', '新员工配置', '异常原因更新']
+        const csConfigSystemOptions = ['CRM', '异常件系统', '系统1', '系统2', '系统3', '系统4']
+        const csSeedRows = [
+          ['新增客户', 'CRM', '客户信息查询', '是', '', '客服部', '黄燕珠'],
+          ['新增客户', 'CRM', '信用额度配置', '否', '非预付客服发货前必须配置完成', '销售部', '产品销售'],
+          ['新增客户', 'CRM', '应收计费节点配置', '是', '所有客户发货前必须配置完成', '国家站', '产品负责人'],
+          ['新增客户', 'CRM', '退件地址配置', '是', '所有客户发货前必须配置完成', '客服部', '黄燕珠'],
+          ['新增客户', 'CRM', '菜单1', '是', '要求1', '部门1', 'admin1'],
+          ['新增客户', 'CRM', '菜单2', '是', '要求2', '部门2', 'admin2'],
+          ['新增客户', 'CRM', '菜单3', '否', '要求3', '部门3', 'admin3'],
+          ['新增客户', '异常件系统', '自动获取解决方案配置', '否', '要求1', '部门1', 'admin1'],
+          ['新增客户', '异常件系统', '菜单1', '是', '要求1', '部门1', 'admin1'],
+          ['新增客户', '异常件系统', '菜单2', '是', '要求2', '部门2', 'admin2'],
+          ['新增客户', '异常件系统', '菜单3', '是', '要求3', '部门3', 'admin3'],
+          ['新员工配置', '异常件系统', '权限管理', '否', '要求1', '部门1', 'admin1'],
+          ['新员工配置', '系统1', '菜单1', '是', '要求1', '部门1', 'admin1'],
+          ['新员工配置', '系统2', '菜单2', '是', '要求2', '部门2', 'admin2'],
+          ['新员工配置', '系统3', '菜单3', '是', '要求3', '部门3', 'admin3'],
+          ['新员工配置', '系统4', '菜单4', '否', '要求4', '部门4', 'admin4'],
+          ['异常原因更新', '系统1', '菜单1', '是', '要求1', '部门1', 'admin1'],
+          ['异常原因更新', '系统2', '菜单2', '是', '要求2', '部门2', 'admin2'],
+          ['异常原因更新', '系统3', '菜单3', '是', '要求3', '部门3', 'admin3'],
+          ['异常原因更新', '系统4', '菜单4', '否', '要求4', '部门4', 'admin4']
+        ]
+        const csData = reactive(csSeedRows.map(row => ({
+          configType: row[0], configSystem: row[1], configMenu: row[2],
+          required: row[3], requirement: row[4], dept: row[5], contact: row[6], checked: false
+        })))
+        const csSearchForm = reactive({
+          configType: '', configSystem: '', configMenu: '', required: '',
+          dept: '', contact: ''
+        })
+        const csFilteredData = ref(csData.slice())
+        const csPage = ref(1)
+        const csPageSize = ref(20)
+        const csAllChecked = ref(false)
+        const csToggleAll = () => {
+          csPagedData.value.forEach(item => { item.checked = csAllChecked.value })
+        }
+        const csSyncAllChecked = () => {
+          const pageRows = csPagedData.value
+          csAllChecked.value = pageRows.length > 0 && pageRows.every(item => item.checked)
+        }
+        const showCsModal = ref(false)
+        const csModalTitle = ref('新增客服配置')
+        const csIsEdit = ref(false)
+        const csEditIndex = ref(-1)
+        const csForm = reactive({
+          configType: '', configSystem: '', configMenu: '', required: '是',
+          requirement: '', dept: '', contact: ''
+        })
+        const csTotalPages = computed(() => Math.max(1, Math.ceil(csFilteredData.value.length / csPageSize.value)))
+        const csPagedData = computed(() => {
+          const start = (csPage.value - 1) * csPageSize.value
+          return csFilteredData.value.slice(start, start + csPageSize.value)
+        })
+        const csPageNumbers = computed(() => {
+          const total = csTotalPages.value
+          const current = csPage.value
+          if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1)
+          const pages = [1]
+          if (current > 4) pages.push('...')
+          const start = Math.max(2, current - 1)
+          const end = Math.min(total - 1, current + 1)
+          for (let i = start; i <= end; i++) pages.push(i)
+          if (current < total - 3) pages.push('...')
+          pages.push(total)
+          return pages
+        })
+        const csChangePage = (page) => {
+          if (page < 1 || page > csTotalPages.value) return
+          csPage.value = page
+        }
+        const csChangePageSize = () => {
+          csPage.value = 1
+        }
+        const csQuery = () => {
+          const norm = (v) => String(v || '').trim().toLowerCase()
+          const ct = csSearchForm.configType
+          const cs = csSearchForm.configSystem
+          const cm = norm(csSearchForm.configMenu)
+          const req = csSearchForm.required
+          const dep = norm(csSearchForm.dept)
+          const con = norm(csSearchForm.contact)
+          csFilteredData.value = csData.filter(item =>
+            (!ct || item.configType === ct) &&
+            (!cs || item.configSystem === cs) &&
+            (!cm || norm(item.configMenu).includes(cm)) &&
+            (!req || item.required === req) &&
+            (!dep || norm(item.dept).includes(dep)) &&
+            (!con || norm(item.contact).includes(con))
+          )
+          csPage.value = 1
+        }
+        const csResetQuery = () => {
+          Object.keys(csSearchForm).forEach(key => { csSearchForm[key] = '' })
+          csQuery()
+        }
+        const csResetForm = () => {
+          Object.keys(csForm).forEach(key => { csForm[key] = '' })
+          csForm.required = '是'
+        }
+        const csOpenAdd = () => {
+          csIsEdit.value = false
+          csEditIndex.value = -1
+          csModalTitle.value = '新增客服配置'
+          csResetForm()
+          showCsModal.value = true
+        }
+        const openCsEditByItem = (target) => {
+          if (!target) return
+          const realIndex = csData.findIndex(item => item === target)
+          csIsEdit.value = true
+          csEditIndex.value = realIndex
+          csModalTitle.value = '编辑客服配置'
+          Object.keys(csForm).forEach(key => { csForm[key] = target[key] })
+          showCsModal.value = true
+        }
+        const closeCsModal = () => {
+          showCsModal.value = false
+        }
+        const submitCs = () => {
+          if (!csForm.configType || !csForm.configSystem || !csForm.configMenu) {
+            alert('配置类型、配置系统、配置菜单为必填项')
+            return
+          }
+          const payload = {
+            configType: csForm.configType,
+            configSystem: csForm.configSystem,
+            configMenu: csForm.configMenu,
+            required: csForm.required,
+            requirement: csForm.requirement,
+            dept: csForm.dept,
+            contact: csForm.contact
+          }
+          if (csIsEdit.value) {
+            csData[csEditIndex.value] = payload
+          } else {
+            csData.push(payload)
+          }
+          showCsModal.value = false
+          csQuery()
+        }
+        const csDeleteSelected = () => {
+          const selected = csData.filter(item => item.checked)
+          if (selected.length === 0) {
+            alert('请先勾选需要删除的配置项')
+            return
+          }
+          if (!confirm(`确认删除选中的 ${selected.length} 条配置？`)) return
+          selected.forEach(item => {
+            const realIndex = csData.findIndex(d => d === item)
+            if (realIndex > -1) csData.splice(realIndex, 1)
+          })
+          csAllChecked.value = false
+          csQuery()
+        }
+        const csExport = () => {
+          const headers = ['配置类型', '配置系统', '配置菜单', '是否必填', '配置要求说明', '配置负责部门', '配置联系人']
+          const keys = ['configType', 'configSystem', 'configMenu', 'required', 'requirement', 'dept', 'contact']
+          const lines = [headers.join(',')].concat(csFilteredData.value.map(item => keys.map(k => `"${String(item[k] || '').replace(/"/g, '""')}"`).join(',')))
+          const blob = new Blob(['\ufeff' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' })
+          const url = URL.createObjectURL(blob)
+          const link = document.createElement('a')
+          link.href = url
+          link.download = '客服配置清单.csv'
+          link.click()
+          URL.revokeObjectURL(url)
+        }
+
+        // ===== 新增客户配置检查 =====
+        const activeCsTab = ref('list')
+        const ckCheckMenus = [
+          { menu: '客户信息查询', system: 'CRM', required: '是', requirement: '', dept: '客服部', contact: '黄燕珠' },
+          { menu: '信用额度配置', system: 'CRM', required: '否', requirement: '非预付客服发货前必须配置完成', dept: '销售部', contact: '产品销售' },
+          { menu: '应收计费节点配置', system: 'CRM', required: '是', requirement: '所有客户发货前必须配置完成', dept: '国家站', contact: '产品负责人' },
+          { menu: '退件地址配置', system: 'CRM', required: '是', requirement: '所有客户发货前必须配置完成', dept: '客服部', contact: '黄燕珠' },
+          { menu: '自动获取解决方案配置', system: '异常件系统', required: '否', requirement: '要求1', dept: '部门1', contact: 'admin1' }
+        ]
+        const ckCustomerExtra = {
+          C000001: { cycle: '预付', service: '张三（100000002）', sales: '李红（100000001）' },
+          C000002: { cycle: '月结', service: '黄燕珠', sales: '赵敏（100000003）' },
+          C000003: { cycle: '周结', service: '李娜', sales: '王强（100000004）' },
+          C000004: { cycle: '月结', service: '陈静', sales: '刘洋（100000005）' },
+          C000005: { cycle: '预付', service: '吴芳', sales: '孙磊（100000006）' },
+          C000006: { cycle: '周结', service: '周婷', sales: '郑浩（100000007）' }
+        }
+        const ckSeedRows = []
+        rcCustomerOptions.forEach((c, ci) => {
+          ckCheckMenus.forEach((m, mi) => {
+            const extra = ckCustomerExtra[c.no] || { cycle: '预付', service: '', sales: '' }
+            ckSeedRows.push([
+              c.no, c.name, extra.cycle, extra.service, extra.sales,
+              m.system, m.menu, m.required, m.requirement,
+              (ci + mi) % 5 === 0 ? '未完成' : '已完成', m.dept, m.contact
+            ])
+          })
+        })
+        const ckData = reactive(ckSeedRows.map(row => ({
+          customerNo: row[0], customerName: row[1], settlementCycle: row[2],
+          service: row[3], sales: row[4], configSystem: row[5],
+          configMenu: row[6], required: row[7], requirement: row[8],
+          status: row[9], dept: row[10], contact: row[11], checked: false
+        })))
+        sortByCustomerNoDesc(ckData)
+        const ckSearchForm = reactive({ customerNo: '', customerName: '', service: '', sales: '', configSystem: '', configMenu: '', required: '', status: '', dept: '', contact: '' })
+        const ckFilteredData = ref(ckData.slice())
+        const ckPage = ref(1)
+        const ckPageSize = ref(20)
+        const ckAllChecked = ref(false)
+        const ckToggleAll = () => {
+          ckPagedData.value.forEach(item => { item.checked = ckAllChecked.value })
+        }
+        const ckSyncAllChecked = () => {
+          const pageRows = ckPagedData.value
+          ckAllChecked.value = pageRows.length > 0 && pageRows.every(item => item.checked)
+        }
+        const ckTotalPages = computed(() => Math.max(1, Math.ceil(ckFilteredData.value.length / ckPageSize.value)))
+        const ckPagedData = computed(() => {
+          const start = (ckPage.value - 1) * ckPageSize.value
+          return ckFilteredData.value.slice(start, start + ckPageSize.value)
+        })
+        const ckPageNumbers = computed(() => {
+          const total = ckTotalPages.value
+          const current = ckPage.value
+          if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1)
+          const pages = [1]
+          if (current > 4) pages.push('...')
+          const start = Math.max(2, current - 1)
+          const end = Math.min(total - 1, current + 1)
+          for (let i = start; i <= end; i++) pages.push(i)
+          if (current < total - 3) pages.push('...')
+          pages.push(total)
+          return pages
+        })
+        const ckChangePage = (page) => {
+          if (page < 1 || page > ckTotalPages.value) return
+          ckPage.value = page
+        }
+        const ckChangePageSize = () => { ckPage.value = 1 }
+        const ckQuery = () => {
+          const norm = (v) => String(v || '').trim().toLowerCase()
+          const no = norm(ckSearchForm.customerNo)
+          const name = norm(ckSearchForm.customerName)
+          const svc = norm(ckSearchForm.service)
+          const sal = norm(ckSearchForm.sales)
+          const sys = ckSearchForm.configSystem
+          const menu = norm(ckSearchForm.configMenu)
+          const req = ckSearchForm.required
+          const st = ckSearchForm.status
+          const dep = norm(ckSearchForm.dept)
+          const con = norm(ckSearchForm.contact)
+          ckFilteredData.value = ckData.filter(item =>
+            (!no || norm(item.customerNo).includes(no)) &&
+            (!name || norm(item.customerName).includes(name)) &&
+            (!svc || norm(item.service).includes(svc)) &&
+            (!sal || norm(item.sales).includes(sal)) &&
+            (!sys || item.configSystem === sys) &&
+            (!menu || norm(item.configMenu).includes(menu)) &&
+            (!req || item.required === req) &&
+            (!st || item.status === st) &&
+            (!dep || norm(item.dept).includes(dep)) &&
+            (!con || norm(item.contact).includes(con))
+          )
+          sortByCustomerNoDesc(ckFilteredData.value)
+          ckPage.value = 1
+          ckAllChecked.value = false
+        }
+        const ckResetQuery = () => {
+          Object.keys(ckSearchForm).forEach(key => { ckSearchForm[key] = '' })
+          ckQuery()
+        }
+        const ckComplete = (item) => {
+          if (!item) return
+          item.status = '已完成'
+          item.checked = false
+          ckSyncAllChecked()
+          ckQuery()
+        }
+        const ckRecheck = () => {
+          const selected = ckData.filter(item => item.checked)
+          if (selected.length === 0) {
+            alert('请先勾选需要重新检查的行')
+            return
+          }
+          selected.forEach(item => { item.status = '未完成' })
+          ckQuery()
+          alert(`已对勾选的 ${selected.length} 条配置重新检查，状态已重置为“未完成”`)
+        }
+        const ckView = (item) => {
+          alert(`客户 ${item.customerNo}（${item.customerName}）\n配置菜单：${item.configMenu}\n检查状态：${item.status}\n${item.requirement || ''}`)
+        }
+        const ckExport = () => {
+          const headers = ['客户号', '客户名称', '客户结算周期', '客服', '销售', '配置系统', '配置菜单', '是否必填', '配置要求说明', '检查状态', '配置负责部门', '配置联系人']
+          const keys = ['customerNo', 'customerName', 'settlementCycle', 'service', 'sales', 'configSystem', 'configMenu', 'required', 'requirement', 'status', 'dept', 'contact']
+          const lines = [headers.join(',')].concat(ckFilteredData.value.map(item => keys.map(k => `"${String(item[k] || '').replace(/"/g, '""')}"`).join(',')))
+          const blob = new Blob(['\ufeff' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' })
+          const url = URL.createObjectURL(blob)
+          const link = document.createElement('a')
+          link.href = url
+          link.download = '新增客户配置检查.csv'
+          link.click()
+          URL.revokeObjectURL(url)
+        }
+
         const menuItems = [
           { id: 'customerQuery', label: '客户信息查询', children: [] },
-          { id: 'customerAudit', label: '客户信息审核', children: [] },
           {
             id: 'customerConfig',
             label: '客户配置',
             children: [
-              { id: 'creditConfig', label: '信用额度配置' },
-              { id: 'settlementCycle', label: '商户结算周期' },
-              { id: 'billingNode', label: '应收计费节点配置' },
-              { id: 'serviceRotation', label: '客服销售轮巡' }
+              { id: 'returnAddressConfig', label: '退件地址配置' },
+              { id: 'csConfig', label: '客服配置管理' }
             ]
           }
         ]
@@ -3405,10 +4717,10 @@
         ]
 
         const returnAddresses = [
-          { warehouse: 'LAX01', returnMethod: '快递退回', returnChannel: 'USPS', state: 'TX', city: 'San Antonio', zipCode: '78251', returnAddress: '1818 Rogers Rd #4326', contactName: 'Daniel Matthew Clark', contactPhone: '+1 54321', contactEmail: 'Daniel@email.com' },
-          { warehouse: 'ORD01', returnMethod: '客户自提', returnChannel: '-', state: '-', city: '-', zipCode: '-', returnAddress: '-', contactName: '-', contactPhone: '-', contactEmail: '-' },
-          { warehouse: 'DFW01', returnMethod: '快递退回', returnChannel: 'UPS', state: 'TX', city: 'San Antonio', zipCode: '78258', returnAddress: '606 Lorimor Ct', contactName: 'Amelia Rose Davis', contactPhone: '+1 66666', contactEmail: 'Amelia@email.com' },
-          { warehouse: 'ATL01', returnMethod: '揽收司机带回', returnChannel: '-', state: 'FL', city: 'Hialeah', zipCode: '33016', returnAddress: '2314 W 80th St #7', contactName: 'Evelyn Sarah Rodriguez', contactPhone: '+1 54321', contactEmail: 'Evelyn@email.com' }
+          { warehouse: 'LAX01', returnWarehouse: 'LAX01', returnWarehouseType: '揽收仓', returnMethod: '仓内退件', returnChannel: '发件人', transportMethod: '自送', state: 'TX', city: 'San Antonio', zipCode: '78251', returnAddress: '1818 Rogers Rd #4326', contactName: 'Daniel Matthew Clark', contactPhone: '+1 54321', contactEmail: 'Daniel@email.com' },
+          { warehouse: 'ORD01', returnWarehouse: 'LAX01', returnWarehouseType: '指定仓', returnMethod: '揽收退件', returnChannel: '发件人', transportMethod: '揽收司机带回', state: '-', city: '-', zipCode: '-', returnAddress: '-', contactName: '-', contactPhone: '-', contactEmail: '-' },
+          { warehouse: 'DFW01', returnWarehouse: 'DFW01', returnWarehouseType: '揽收仓', returnMethod: '仓内退件', returnChannel: 'YWE仓', transportMethod: '转运', state: 'TX', city: 'San Antonio', zipCode: '78258', returnAddress: '606 Lorimor Ct', contactName: 'Amelia Rose Davis', contactPhone: '+1 66666', contactEmail: 'Amelia@email.com' },
+          { warehouse: 'ATL01', returnWarehouse: 'LAX01', returnWarehouseType: '指定仓', returnMethod: '仓内退件', returnChannel: '客户海外仓', transportMethod: '转运', state: 'FL', city: 'Hialeah', zipCode: '33016', returnAddress: '2314 W 80th St #7', contactName: 'Evelyn Sarah Rodriguez', contactPhone: '+1 54321', contactEmail: 'Evelyn@email.com' }
         ]
 
         const addPickupAddress = () => {
@@ -3416,7 +4728,7 @@
         }
 
         const addReturnAddress = () => {
-          returnAddresses.push({ warehouse: '', returnMethod: '', returnChannel: '', state: '', city: '', zipCode: '', returnAddress: '', contactName: '', contactPhone: '', contactEmail: '' })
+          returnAddresses.push({ warehouse: '', returnWarehouse: '', returnWarehouseType: '', returnMethod: '', returnChannel: '', transportMethod: '', state: '', city: '', zipCode: '', returnAddress: '', contactName: '', contactPhone: '', contactEmail: '' })
         }
 
         const removePickupAddress = (index) => {
@@ -3614,42 +4926,15 @@
           let errors = []
           const isEmpty = (val) => !val || val === '-'
 
-          for (let i = 0; i < pickupAddresses.length; i++) {
-            const item = pickupAddresses[i]
-            if (isEmpty(item.warehouse)) {
-              errors.push(`揽收地址第${i + 1}行：交货仓必填`)
-            }
-            if (isEmpty(item.needPickup)) {
-              errors.push(`揽收地址第${i + 1}行：是否需揽收必填`)
-            }
-            if (isEmpty(item.pickupMethod)) {
-              errors.push(`揽收地址第${i + 1}行：揽收方式必填`)
-            }
-            if (item.needPickup === '是') {
-              if (isEmpty(item.pickupAddress)) {
-                errors.push(`揽收地址第${i + 1}行：揽收地址必填`)
-              }
-              if (isEmpty(item.contactName)) {
-                errors.push(`揽收地址第${i + 1}行：联系人姓名必填`)
-              }
-              if (isEmpty(item.contactPhone)) {
-                errors.push(`揽收地址第${i + 1}行：联系人电话必填`)
-              }
-              if (isEmpty(item.contactEmail)) {
-                errors.push(`揽收地址第${i + 1}行：联系人邮箱必填`)
-              }
-            }
-          }
-
           for (let i = 0; i < returnAddresses.length; i++) {
             const item = returnAddresses[i]
             if (isEmpty(item.warehouse)) {
-              errors.push(`退件地址第${i + 1}行：交货仓必填`)
+              errors.push(`退件地址第${i + 1}行：注入仓必填`)
             }
             if (isEmpty(item.returnMethod)) {
-              errors.push(`退件地址第${i + 1}行：退回方式必填`)
+              errors.push(`退件地址第${i + 1}行：运输方式类型必填`)
             }
-            if (item.returnMethod === '快递退回' || item.returnMethod === '揽收司机带回') {
+            if (item.returnMethod === '揽收退件' || item.transportMethod === '自送' || item.transportMethod === '揽收司机带回') {
               if (isEmpty(item.returnAddress)) {
                 errors.push(`退件地址第${i + 1}行：退回地址必填`)
               }
@@ -3920,8 +5205,10 @@
         const needPickupOptions = ['是', '否']
         const pickupManagerOptions = ['张三', '李四', '王五', '赵六']
         const pickupMethodOptions = ['上门揽收', '清关行揽收', '客户自送', '揽收司机带回']
-        const returnMethodOptions = ['快递退回', '客户自提', '揽收司机带回']
-        const returnChannelOptions = ['USPS', 'UPS', 'FedEx', 'DHL', '-']
+        const returnWarehouseTypeOptions = ['揽收仓', '指定仓']
+        const returnMethodOptions = ['揽收退件', '仓内退件']
+        const returnChannelOptions = ['发件人', 'YWE仓', '客户海外仓']
+        const transportMethodOptions = ['自送', '揽收司机带回', '转运']
 
         const openCreateModal = () => {
           showCreateModal.value = true
@@ -4102,6 +5389,74 @@
         }
 
         return {
+          activeCsTab,
+          ckSearchForm,
+          ckFilteredData,
+          ckPage,
+          ckPageSize,
+          ckTotalPages,
+          ckPagedData,
+          ckPageNumbers,
+          ckChangePage,
+          ckChangePageSize,
+          ckQuery,
+          ckResetQuery,
+          ckRecheck,
+          ckComplete,
+          ckAllChecked,
+          ckToggleAll,
+          ckSyncAllChecked,
+          ckExport,
+          ckView,
+          csSearchForm,
+          csFilteredData,
+          csPage,
+          csPageSize,
+          csTotalPages,
+          csPagedData,
+          csPageNumbers,
+          csChangePage,
+          csChangePageSize,
+          csQuery,
+          csResetQuery,
+          csExport,
+          csAllChecked,
+          csToggleAll,
+          csSyncAllChecked,
+          csConfigTypeOptions,
+          csConfigSystemOptions,
+          showCsModal,
+          csModalTitle,
+          csIsEdit,
+          csForm,
+          csOpenAdd,
+          openCsEditByItem,
+          closeCsModal,
+          submitCs,
+          csDeleteSelected,
+          rcSearchForm,
+          rcFilteredData,
+          rcPage,
+          rcPageSize,
+          rcTotalPages,
+          rcPagedData,
+          rcPageNumbers,
+          rcChangePage,
+          rcChangePageSize,
+          rcQuery,
+          rcResetQuery,
+          rcImport,
+          rcExport,
+          rcCustomerOptions,
+          showRcModal,
+          rcModalTitle,
+          rcIsEdit,
+          rcForm,
+          rcCustomerName,
+          rcOpenAdd,
+          openRcEditByItem,
+          closeRcModal,
+          submitRc,
           activeMenu,
           expandedMenus,
           activeBottomTab,
@@ -4193,8 +5548,10 @@
           needPickupOptions,
           pickupManagerOptions,
           pickupMethodOptions,
+          returnWarehouseTypeOptions,
           returnMethodOptions,
           returnChannelOptions,
+          transportMethodOptions,
           openCreateModal,
           closeCreateModal,
           addCreatePickupAddress,
