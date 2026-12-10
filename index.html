@@ -1610,6 +1610,246 @@
       min-width: 1900px;
     }
 
+    /* 新增客户检查：左右分栏 */
+    .ck-split {
+      display: flex;
+      gap: 12px;
+      flex: 1;
+      min-height: 200px;
+      min-width: 0;
+    }
+
+    .ck-pane {
+      background-color: #fff;
+      border-radius: 4px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .ck-pane-left {
+      flex: 0 0 46%;
+      min-width: 0;
+    }
+
+    .ck-splitter {
+      flex: 0 0 8px;
+      cursor: col-resize;
+      background: transparent;
+      position: relative;
+      border-radius: 4px;
+    }
+
+    .ck-splitter::after {
+      content: '';
+      position: absolute;
+      left: 3px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background-color: #dfe4ea;
+      border-radius: 2px;
+      transition: background-color 0.15s;
+    }
+
+    .ck-splitter:hover::after,
+    .ck-splitter.ck-splitter-active::after {
+      background-color: #29A5E8;
+    }
+
+    .ck-pane-right {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .ck-pane-head {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-bottom: 1px solid #eef0f2;
+      background-color: #fafbfc;
+    }
+
+    .ck-pane-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #333;
+      white-space: nowrap;
+    }
+
+    .ck-pane-title small {
+      font-weight: 400;
+      color: #888;
+      margin-left: 6px;
+    }
+
+    .ck-pane-title .ck-active-customer {
+      font-size: 17px;
+      font-weight: 700;
+      color: #29A5E8;
+      margin-left: 8px;
+      letter-spacing: 0.5px;
+    }
+
+    .ck-pane-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ck-pane-body {
+      flex: 1;
+      min-height: 120px;
+      overflow: auto;
+      position: relative;
+    }
+
+    .ck-pane-body table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 13px;
+    }
+
+    .ck-pane-body th,
+    .ck-pane-body td {
+      border: 1px solid #ddd;
+      padding: 8px 10px;
+      text-align: left;
+      white-space: nowrap;
+      color: #333;
+    }
+
+    .ck-pane-body th {
+      background-color: #29A5E8;
+      color: #fff;
+      font-weight: 500;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+
+    .ck-pane-body tr.ck-row-selected td {
+      background-color: #e3f2fd;
+    }
+
+    .ck-customer-row {
+      cursor: pointer;
+    }
+
+    .ck-customer-row:hover td {
+      background-color: #f5f8fc;
+    }
+
+    .ck-customer-row.ck-row-selected:hover td {
+      background-color: #e3f2fd;
+    }
+
+    .ck-customer-table {
+      min-width: 1180px;
+    }
+
+    /* 左侧客户列表：固定客户编号、客户名称两列，横向滚动不跟随 */
+    .ck-customer-table th:nth-child(1),
+    .ck-customer-table td:nth-child(1) {
+      position: sticky;
+      left: 0;
+      box-sizing: border-box;
+      width: 110px;
+      min-width: 110px;
+      max-width: 110px;
+      z-index: 4;
+      background-color: #fff;
+    }
+
+    .ck-customer-table th:nth-child(2),
+    .ck-customer-table td:nth-child(2) {
+      position: sticky;
+      left: 110px;
+      box-sizing: border-box;
+      width: 170px;
+      min-width: 170px;
+      max-width: 170px;
+      z-index: 4;
+      background-color: #fff;
+    }
+
+    .ck-customer-table th:nth-child(1),
+    .ck-customer-table th:nth-child(2) {
+      z-index: 7;
+      background-color: #29A5E8;
+      color: #fff;
+    }
+
+    .ck-customer-table tr.ck-customer-row:hover td:nth-child(1),
+    .ck-customer-table tr.ck-customer-row:hover td:nth-child(2) {
+      background-color: #f5f8fc;
+    }
+
+    .ck-customer-table tr.ck-row-selected td:nth-child(1),
+    .ck-customer-table tr.ck-row-selected td:nth-child(2) {
+      background-color: #e3f2fd;
+    }
+
+    .ck-customer-table tr.ck-row-selected:hover td:nth-child(1),
+    .ck-customer-table tr.ck-row-selected:hover td:nth-child(2) {
+      background-color: #e3f2fd;
+    }
+
+    .ck-right-table {
+      min-width: 1050px;
+    }
+
+    /* 右侧配置清单：固定勾选框、配置系统两列，横向滚动不跟随 */
+    .ck-right-table th:nth-child(1),
+    .ck-right-table td:nth-child(1) {
+      position: sticky;
+      left: 0;
+      box-sizing: border-box;
+      width: 42px;
+      min-width: 42px;
+      max-width: 42px;
+      z-index: 4;
+      background-color: #fff;
+      text-align: center;
+    }
+
+    .ck-right-table th:nth-child(2),
+    .ck-right-table td:nth-child(2) {
+      position: sticky;
+      left: 42px;
+      box-sizing: border-box;
+      width: 120px;
+      min-width: 120px;
+      max-width: 120px;
+      z-index: 4;
+      background-color: #fff;
+    }
+
+    .ck-right-table th:nth-child(1),
+    .ck-right-table th:nth-child(2) {
+      z-index: 7;
+      background-color: #29A5E8;
+      color: #fff;
+    }
+
+    .ck-pane-body .rc-action-cell {
+      position: sticky;
+      right: 0;
+      z-index: 3;
+      background-color: #fff;
+    }
+
+    .ck-pane-body th.rc-action-cell {
+      z-index: 6;
+      background-color: #29A5E8;
+    }
+
     .rc-config-table th,
     .rc-config-table td {
       border: 1px solid #ddd;
@@ -2386,39 +2626,12 @@
                 <input type="text" class="search-input" v-model="ckSearchForm.customerName" placeholder="请输入客户名称" />
               </div>
               <div class="search-item">
-                <label class="search-label">配置系统:</label>
-                <select class="search-input" v-model="ckSearchForm.configSystem">
-                  <option value="">全部</option>
-                  <option v-for="opt in csConfigSystemOptions" :key="opt" :value="opt">{{ opt }}</option>
-                </select>
-              </div>
-              <div class="search-item">
-                <label class="search-label">配置菜单:</label>
-                <input type="text" class="search-input" v-model="ckSearchForm.configMenu" placeholder="请输入配置菜单" />
-              </div>
-              <div class="search-item">
-                <label class="search-label">是否必填:</label>
-                <select class="search-input" v-model="ckSearchForm.required">
-                  <option value="">全部</option>
-                  <option value="是">是</option>
-                  <option value="否">否</option>
-                </select>
-              </div>
-              <div class="search-item">
                 <label class="search-label">检查状态:</label>
                 <select class="search-input" v-model="ckSearchForm.status">
                   <option value="">全部</option>
                   <option value="已完成">已完成</option>
                   <option value="未完成">未完成</option>
                 </select>
-              </div>
-              <div class="search-item">
-                <label class="search-label">配置部门:</label>
-                <input type="text" class="search-input" v-model="ckSearchForm.dept" placeholder="请输入配置部门" />
-              </div>
-              <div class="search-item">
-                <label class="search-label">联系人:</label>
-                <input type="text" class="search-input" v-model="ckSearchForm.contact" placeholder="请输入联系人" />
               </div>
               <div class="search-item">
                 <label class="search-label">客服:</label>
@@ -2432,8 +2645,6 @@
                 <div class="rc-toolbar">
                   <button class="btn btn-primary" @click="ckQuery">查询</button>
                   <button class="btn btn-secondary" @click="ckResetQuery">重置</button>
-                  <button class="btn btn-secondary" @click="ckExport">导出</button>
-                  <button class="btn btn-recheck" @click="ckRecheck">重新检查</button>
                 </div>
               </div>
             </div>
@@ -2494,72 +2705,129 @@
             <span class="rc-page-total">条</span>
           </div>
 
-          <div class="rc-table-panel" v-show="activeCsTab === 'check'">
-            <table class="rc-config-table ck-config-table">
-              <thead>
-                <tr>
-                  <th style="width:42px;text-align:center;"><input type="checkbox" v-model="ckAllChecked" @change="ckToggleAll" /></th>
-                  <th>客户号</th>
-                  <th>客户名称</th>
-                  <th>客户结算周期</th>
-                  <th>客服</th>
-                  <th>销售</th>
-                  <th>配置系统</th>
-                  <th>配置菜单</th>
-                  <th>是否必填</th>
-                  <th>配置要求说明</th>
-                  <th>检查状态</th>
-                  <th>配置部门</th>
-                  <th>联系人</th>
-                  <th class="rc-action-cell">操作</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr v-for="(item, index) in ckPagedData" :key="index">
-                  <td style="text-align:center;"><input type="checkbox" v-model="item.checked" @change="ckSyncAllChecked" /></td>
-                  <td>{{ item.customerNo }}</td>
-                  <td>{{ item.customerName }}</td>
-                  <td>{{ item.settlementCycle }}</td>
-                  <td>{{ item.service }}</td>
-                  <td>{{ item.sales }}</td>
-                  <td>{{ item.configSystem }}</td>
-                  <td>{{ item.configMenu }}</td>
-                  <td>
-                    <span :class="item.required === '是' ? 'status-active' : 'status-expired'">{{ item.required }}</span>
-                  </td>
-                  <td>{{ item.requirement }}</td>
-                  <td>
-                    <span :class="item.status === '已完成' ? 'status-active' : 'status-expired'">{{ item.status }}</span>
-                  </td>
-                  <td>{{ item.dept }}</td>
-                  <td>{{ item.contact }}</td>
-                  <td class="rc-action-cell">
-                    <button class="view-btn" @click="ckView(item)">查看</button>
-                    <button class="view-btn" @click="ckComplete(item)" style="margin-left:8px;" :disabled="item.status === '已完成'">完成</button>
-                  </td>
-                </tr>
-                <tr v-if="ckPagedData.length === 0">
-                  <td colspan="14" style="text-align:center;color:#999;padding:24px;">暂无数据</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="rc-pagination" v-show="activeCsTab === 'check'">
-            <span class="rc-page-total">共 {{ ckFilteredData.length }} 条</span>
-            <button class="rc-page-btn" :disabled="ckPage === 1" @click="ckChangePage(ckPage - 1)">上一页</button>
-            <template v-for="p in ckPageNumbers" :key="p">
-              <span v-if="p === '...'" class="rc-page-total">...</span>
-              <button v-else class="rc-page-btn" :class="{ active: p === ckPage }" @click="ckChangePage(p)">{{ p }}</button>
-            </template>
-            <button class="rc-page-btn" :disabled="ckPage === ckTotalPages || ckTotalPages === 0" @click="ckChangePage(ckPage + 1)">下一页</button>
-            <span class="rc-page-total">每页</span>
-            <select class="rc-page-size" v-model.number="ckPageSize" @change="ckChangePageSize">
-              <option :value="10">10</option>
-              <option :value="20">20</option>
-              <option :value="50">50</option>
-              <option :value="100">100</option>
-            </select>
-            <span class="rc-page-total">条</span>
+          <div class="ck-split" v-show="activeCsTab === 'check'" ref="ckSplitRef">
+            <!-- 左侧：客户基础信息，每客户一行 -->
+            <div class="ck-pane ck-pane-left" :style="{ flexBasis: ckLeftWidth + '%' }">
+              <div class="ck-pane-head">
+                <div class="ck-pane-title">客户列表 <small>共 {{ ckCustomers.length }} 个</small></div>
+                <button class="btn btn-secondary" @click="ckExportCustomers">导出</button>
+              </div>
+              <div class="ck-pane-body">
+                <table class="ck-customer-table">
+                  <thead>
+                    <tr>
+                      <th>客户编号</th>
+                      <th>客户名称</th>
+                      <th>客户简称</th>
+                      <th>检查状态</th>
+                      <th>客户签约状态</th>
+                      <th>结算周期</th>
+                      <th>客户活动状态</th>
+                      <th>客户属性</th>
+                      <th>客服</th>
+                      <th>销售</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr
+                      v-for="c in ckCustomers"
+                      :key="c.customerNo"
+                      class="ck-customer-row"
+                      :class="{ 'ck-row-selected': c.customerNo === ckActiveCustomer }"
+                      @click="ckSelectCustomer(c.customerNo)"
+                    >
+                      <td>{{ c.customerNo }}</td>
+                      <td>{{ c.customerName }}</td>
+                      <td>{{ c.shortName }}</td>
+                      <td>
+                        <span :class="ckCustomerStatus(c.customerNo) === '已完成' ? 'status-active' : 'status-expired'">{{ ckCustomerStatus(c.customerNo) }}</span>
+                      </td>
+                      <td>
+                        <span :class="c.signStatus === '已签约' ? 'status-active' : 'status-expired'">{{ c.signStatus }}</span>
+                      </td>
+                      <td>{{ c.settlementCycle }}</td>
+                      <td>
+                        <span :class="c.activeStatus === '活动' ? 'status-active' : 'status-expired'">{{ c.activeStatus }}</span>
+                      </td>
+                      <td>{{ c.attribute }}</td>
+                      <td>{{ c.service }}</td>
+                      <td>{{ c.sales }}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- 可拖动分隔条：调整左右宽度 -->
+            <div class="ck-splitter" :class="{ 'ck-splitter-active': ckResizing }" @mousedown="ckStartResize"></div>
+
+            <!-- 右侧：选中客户的配置清单 -->
+            <div class="ck-pane ck-pane-right">
+              <div class="ck-pane-head">
+                <div class="ck-pane-title">配置清单 <span class="ck-active-customer">{{ ckActiveCustomer }}</span></div>
+                <div class="ck-pane-actions">
+                  <button class="btn btn-recheck" @click="ckRecheck">重新检查</button>
+                  <button class="btn btn-secondary" @click="ckExport">导出</button>
+                </div>
+              </div>
+              <div class="ck-pane-body">
+                <table class="ck-right-table">
+                  <thead>
+                    <tr>
+                      <th style="width:42px;text-align:center;"><input type="checkbox" v-model="ckAllChecked" @change="ckToggleAll" /></th>
+                      <th>配置系统</th>
+                      <th>配置菜单</th>
+                      <th>是否必填</th>
+                      <th>配置要求说明</th>
+                      <th>检查状态</th>
+                      <th>配置部门</th>
+                      <th>联系人</th>
+                      <th class="rc-action-cell">操作</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr v-for="(item, index) in ckPagedData" :key="index">
+                      <td style="text-align:center;"><input type="checkbox" v-model="item.checked" @change="ckSyncAllChecked" /></td>
+                      <td>{{ item.configSystem }}</td>
+                      <td>{{ item.configMenu }}</td>
+                      <td>
+                        <span :class="item.required === '是' ? 'status-active' : 'status-expired'">{{ item.required }}</span>
+                      </td>
+                      <td>{{ item.requirement }}</td>
+                      <td>
+                        <span :class="item.status === '已完成' ? 'status-active' : 'status-expired'">{{ item.status }}</span>
+                      </td>
+                      <td>{{ item.dept }}</td>
+                      <td>{{ item.contact }}</td>
+                      <td class="rc-action-cell">
+                        <button class="view-btn" @click="ckView(item)">查看</button>
+                        <button class="view-btn" @click="ckComplete(item)" style="margin-left:8px;" :disabled="item.status === '已完成'">完成</button>
+                      </td>
+                    </tr>
+                    <tr v-if="ckPagedData.length === 0">
+                      <td colspan="9" style="text-align:center;color:#999;padding:24px;">暂无数据</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="rc-pagination" style="margin:0; padding:8px 12px;">
+                <span class="rc-page-total">共 {{ ckFilteredData.length }} 条</span>
+                <button class="rc-page-btn" :disabled="ckPage === 1" @click="ckChangePage(ckPage - 1)">上一页</button>
+                <template v-for="p in ckPageNumbers" :key="p">
+                  <span v-if="p === '...'" class="rc-page-total">...</span>
+                  <button v-else class="rc-page-btn" :class="{ active: p === ckPage }" @click="ckChangePage(p)">{{ p }}</button>
+                </template>
+                <button class="rc-page-btn" :disabled="ckPage === ckTotalPages || ckTotalPages === 0" @click="ckChangePage(ckPage + 1)">下一页</button>
+                <span class="rc-page-total">每页</span>
+                <select class="rc-page-size" v-model.number="ckPageSize" @change="ckChangePageSize">
+                  <option :value="10">10</option>
+                  <option :value="20">20</option>
+                  <option :value="50">50</option>
+                  <option :value="100">100</option>
+                </select>
+                <span class="rc-page-total">条</span>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -4421,13 +4689,24 @@
           { menu: '自动获取解决方案配置', system: '异常件系统', required: '否', requirement: '要求1', dept: '部门1', contact: 'admin1' }
         ]
         const ckCustomerExtra = {
-          C000001: { cycle: '预付', service: '张三（100000002）', sales: '李红（100000001）' },
-          C000002: { cycle: '月结', service: '黄燕珠', sales: '赵敏（100000003）' },
-          C000003: { cycle: '周结', service: '李娜', sales: '王强（100000004）' },
-          C000004: { cycle: '月结', service: '陈静', sales: '刘洋（100000005）' },
-          C000005: { cycle: '预付', service: '吴芳', sales: '孙磊（100000006）' },
-          C000006: { cycle: '周结', service: '周婷', sales: '郑浩（100000007）' }
+          C000001: { cycle: '预付', service: '张三（100000002）', sales: '李红（100000001）', shortName: '测试客户', signStatus: '已签约', activeStatus: '活动', attribute: '测试账户' },
+          C000002: { cycle: '月结', service: '黄燕珠', sales: '赵敏（100000003）', shortName: 'Sunrise', signStatus: '已签约', activeStatus: '活动', attribute: '燕文账户' },
+          C000003: { cycle: '周结', service: '李娜', sales: '王强（100000004）', shortName: 'Blue Ocean', signStatus: '已签约', activeStatus: '冻结', attribute: 'YWE账户' },
+          C000004: { cycle: '月结', service: '陈静', sales: '刘洋（100000005）', shortName: 'Golden Gate', signStatus: '未签约', activeStatus: '活动', attribute: '燕文账户' },
+          C000005: { cycle: '预付', service: '吴芳', sales: '孙磊（100000006）', shortName: 'Pacific Star', signStatus: '已签约', activeStatus: '活动', attribute: '测试账户' },
+          C000006: { cycle: '周结', service: '周婷', sales: '郑浩（100000007）', shortName: 'Evergreen', signStatus: '已签约', activeStatus: '活动', attribute: 'YWE账户' }
         }
+        // 左侧客户列表数据（按客户号降序）
+        const ckCustomers = reactive(rcCustomerOptions.map(c => {
+          const ex = ckCustomerExtra[c.no] || {}
+          return {
+            customerNo: c.no, customerName: c.name,
+            shortName: ex.shortName || '', signStatus: ex.signStatus || '',
+            settlementCycle: ex.cycle || '', activeStatus: ex.activeStatus || '',
+            attribute: ex.attribute || '', service: ex.service || '', sales: ex.sales || ''
+          }
+        }))
+        sortByCustomerNoDesc(ckCustomers)
         const ckSeedRows = []
         rcCustomerOptions.forEach((c, ci) => {
           ckCheckMenus.forEach((m, mi) => {
@@ -4446,8 +4725,45 @@
           status: row[9], dept: row[10], contact: row[11], checked: false
         })))
         sortByCustomerNoDesc(ckData)
-        const ckSearchForm = reactive({ customerNo: '', customerName: '', service: '', sales: '', configSystem: '', configMenu: '', required: '', status: '', dept: '', contact: '' })
-        const ckFilteredData = ref(ckData.slice())
+        // 客户检查状态：该客户右侧任一配置项未完成则为未完成，全部完成则为已完成
+        const ckCustomerStatusMap = computed(() => {
+          const map = {}
+          ckData.forEach(item => {
+            if (map[item.customerNo] === undefined) map[item.customerNo] = '已完成'
+            if (item.status !== '已完成') map[item.customerNo] = '未完成'
+          })
+          return map
+        })
+        const ckCustomerStatus = (no) => ckCustomerStatusMap.value[no] || '已完成'
+        const ckSearchForm = reactive({ customerNo: '', customerName: '', service: '', sales: '', status: '' })
+        // 左右分栏可拖动调整宽度
+        const ckSplitRef = ref(null)
+        const ckLeftWidth = ref(46)
+        const ckResizing = ref(false)
+        const ckStartResize = (e) => {
+          if (!ckSplitRef.value) return
+          const rect = ckSplitRef.value.getBoundingClientRect()
+          ckResizing.value = true
+          const onMove = (ev) => {
+            let pct = ((ev.clientX - rect.left) / rect.width) * 100
+            pct = Math.max(22, Math.min(72, pct))
+            ckLeftWidth.value = pct
+          }
+          const onUp = () => {
+            ckResizing.value = false
+            document.removeEventListener('mousemove', onMove)
+            document.removeEventListener('mouseup', onUp)
+            document.body.style.userSelect = ''
+          }
+          document.body.style.userSelect = 'none'
+          document.addEventListener('mousemove', onMove)
+          document.addEventListener('mouseup', onUp)
+          e.preventDefault()
+        }
+
+        // 左右联动：当前选中的客户，右侧展示该客户的配置清单
+        const ckActiveCustomer = ref(ckCustomers.length ? ckCustomers[0].customerNo : '')
+        const ckFilteredData = ref(ckData.filter(item => item.customerNo === ckActiveCustomer.value))
         const ckPage = ref(1)
         const ckPageSize = ref(20)
         const ckAllChecked = ref(false)
@@ -4487,23 +4803,14 @@
           const name = norm(ckSearchForm.customerName)
           const svc = norm(ckSearchForm.service)
           const sal = norm(ckSearchForm.sales)
-          const sys = ckSearchForm.configSystem
-          const menu = norm(ckSearchForm.configMenu)
-          const req = ckSearchForm.required
           const st = ckSearchForm.status
-          const dep = norm(ckSearchForm.dept)
-          const con = norm(ckSearchForm.contact)
           ckFilteredData.value = ckData.filter(item =>
+            item.customerNo === ckActiveCustomer.value &&
             (!no || norm(item.customerNo).includes(no)) &&
             (!name || norm(item.customerName).includes(name)) &&
             (!svc || norm(item.service).includes(svc)) &&
             (!sal || norm(item.sales).includes(sal)) &&
-            (!sys || item.configSystem === sys) &&
-            (!menu || norm(item.configMenu).includes(menu)) &&
-            (!req || item.required === req) &&
-            (!st || item.status === st) &&
-            (!dep || norm(item.dept).includes(dep)) &&
-            (!con || norm(item.contact).includes(con))
+            (!st || item.status === st)
           )
           sortByCustomerNoDesc(ckFilteredData.value)
           ckPage.value = 1
@@ -4512,6 +4819,29 @@
         const ckResetQuery = () => {
           Object.keys(ckSearchForm).forEach(key => { ckSearchForm[key] = '' })
           ckQuery()
+        }
+        // 点击左侧客户，右侧切换为该客户的配置清单
+        const ckSelectCustomer = (no) => {
+          if (!no || no === ckActiveCustomer.value) return
+          ckActiveCustomer.value = no
+          Object.keys(ckSearchForm).forEach(key => { ckSearchForm[key] = '' })
+          ckQuery()
+        }
+        // 左侧客户列表导出
+        const ckExportCustomers = () => {
+          const headers = ['客户编号', '客户名称', '客户简称', '检查状态', '客户签约状态', '结算周期', '客户活动状态', '客户属性', '客服', '销售']
+          const keys = ['customerNo', 'customerName', 'shortName', 'checkStatus', 'signStatus', 'settlementCycle', 'activeStatus', 'attribute', 'service', 'sales']
+          const lines = [headers.join(',')].concat(ckCustomers.map(item => keys.map(k => {
+            const val = k === 'checkStatus' ? ckCustomerStatus(item.customerNo) : (item[k] || '')
+            return `"${String(val).replace(/"/g, '""')}"`
+          }).join(',')))
+          const blob = new Blob(['\ufeff' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' })
+          const url = URL.createObjectURL(blob)
+          const link = document.createElement('a')
+          link.href = url
+          link.download = '新增客户列表.csv'
+          link.click()
+          URL.revokeObjectURL(url)
         }
         const ckComplete = (item) => {
           if (!item) return
@@ -5390,6 +5720,15 @@
 
         return {
           activeCsTab,
+          ckCustomers,
+          ckCustomerStatus,
+          ckActiveCustomer,
+          ckSplitRef,
+          ckLeftWidth,
+          ckResizing,
+          ckStartResize,
+          ckSelectCustomer,
+          ckExportCustomers,
           ckSearchForm,
           ckFilteredData,
           ckPage,
